@@ -29,6 +29,39 @@ for (const f of [...pages, "README.md", "nav.js"]) {
   check(!PERSONAL.test(s.replace(/LunarPulse/g, "")) && !/LunarPulse/.test(s), `${f}: personal detail found: ${(s.match(PERSONAL) || [])[0]}`);
 }
 
+
+// ---- vocabulary page (reference/vocabulary.html): data checks against the lesson sources ----
+const dataOf = (f, names) => new Function(fs.readFileSync(path.join(ROOT, f), "utf8").match(/\/\*DATA\*\/([\s\S]*?)\/\*END DATA\*\//)[1] + `;return {${names}}`)();
+const vnorm = s => String(s).normalize("NFC").toLowerCase().replace(/[?!.,…]/g, " ").replace(/\s+/g, " ").trim();
+const VOC_F = "reference/vocabulary.html";
+if (fs.existsSync(path.join(ROOT, VOC_F)) && (!process.env.QA_ONLY || pages.includes(VOC_F))) {
+  const { VOCAB, TOPICS, LESSONS } = dataOf(VOC_F, "VOCAB,TOPICS,LESSONS");
+  const lord = l => l.startsWith("lesson-") ? parseInt(l.slice(7)) : 1000 + lessons.indexOf(l + ".html");
+  const items = [], clipText = {};   // every V / P / word-part / grammar example in every lesson, and the text each clip was made from
+  for (const f of lessons) { const L = f.replace(".html", ""), D = dataOf("lessons/" + f, "P,V,G");
+    const add = (src, vi, ro, say, clip) => { items.push({ src, L, vi, ro }); clipText[`lessons/audio/${L}/${clip}.mp3`] = say || vi };
+    D.V.forEach((w, k) => add("V", w[0], w[1], w[3], `v${k}`));
+    D.P.forEach((p, i) => { add("P", p.jp, p.ro, p.say, `p${i}`); p.parts.forEach((w, j) => add("W", w[0], w[1], w[3], `p${i}_w${j}`)) });
+    if (D.G) D.G.examples.forEach((x, k) => add("G", x[0], x[1], x[3], `g${k}`)) }
+  const clean = g => /North|South/.test(g) ? g : g.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const seen = new Set(), tids = new Set(TOPICS.map(t => t.id));
+  for (const [t, vi, ro, en, kind, L, clip] of VOCAB) { const tag = `${VOC_F}: "${vi}"`, k = vnorm(vi);
+    check(tids.has(t), `${tag}: unknown topic ${t}`); check(!seen.has(k), `${tag}: duplicate entry`); seen.add(k);
+    check(!!ro && !!en && (kind === 0 || kind === 1), `${tag}: missing guide/meaning/kind`);
+    check(fs.existsSync(path.join(ROOT, "lessons", L + ".html")) && !!LESSONS[L], `${tag}: lesson ${L} missing`);
+    const m = items.filter(x => x.src !== "G" && vnorm(x.vi) === k);
+    if (check(m.length > 0, `${tag}: not found in any lesson (sidebar, phrase card or word breakdown)`)) {
+      const first = m.map(x => x.L).sort((a, b) => lord(a) - lord(b))[0]; check(L === first, `${tag}: links to ${L} but first taught in ${first}`);
+      const gs = new Set(m.filter(x => !/—|:/.test(x.ro)).map(x => clean(x.ro)));
+      if (t !== "tones") check(gs.has(ro), `${tag}: guide "${ro}" differs from the lessons (${[...gs].join(" / ")})`) }
+    const fp = path.join(ROOT, clip); check(fs.existsSync(fp) && fs.statSync(fp).size > 1000, `${tag}: audio ${clip} missing`);
+    if (clip.startsWith("lessons/")) check(clipText[clip] !== undefined && vnorm(clipText[clip]) === k, `${tag}: clip ${clip} says "${clipText[clip]}"`);
+    else check(clip === `reference/audio/vocabulary/${clip.split("/").pop()}`, `${tag}: clip ${clip} outside reference/audio/vocabulary/`) }
+  // every lesson's sidebar word and phrase card must be on the vocabulary page (combined entries like "đắt / rẻ", single letters and the tone row excepted)
+  for (const x of items.filter(x => (x.src === "V" || x.src === "P") && !/[\/·]/.test(x.vi) && x.vi.length > 1))
+    check(seen.has(vnorm(x.vi)), `${VOC_F}: "${x.vi}" (${x.L} ${x.src === "V" ? "vocab sidebar" : "phrase card"}) is missing from VOCAB`);
+}
+
 // githack shows an "External Content Notice" interstitial to browsers; click through it like a user would.
 async function pass(page) { for (let i = 0; i < 3 && /External Content Notice/.test(await page.title()); i++) {
   await Promise.all([page.waitForNavigation({ waitUntil: "networkidle" }).catch(() => {}), page.getByText("Open the page").click()]); } }
@@ -61,7 +94,47 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
       await page.screenshot({ path: path.join(SHOTS, `${vname}-${pg.replace(/\//g, "_")}-menu.png`) }); await page.click("#jnavbg", { position: { x: 380, y: 400 } }); await page.waitForTimeout(350);
       check(await page.evaluate(() => !document.body.classList.contains("navopen") && document.querySelector("#jnav").getBoundingClientRect().right <= 0), `${tag}: menu does not close`) } }
     else check(await page.$$eval("#jnav a", a => a.length) >= 3, `${tag}: nav missing`);
-    if (pg.startsWith("reference/")) {
+    if (pg === VOC_F) {
+      const V = await page.evaluate(() => VOCAB); const rows = () => page.$$eval(".wi[data-i]:not(.hidden)", r => r.map(x => +x.dataset.i));
+      check((await rows()).length === V.length && await page.locator(".wi[data-i] button").count() === V.length, `${tag}: not every entry has a row with a play button`);
+      // audio: click every play button; each must request that entry's clip, and every clip must load
+      const order = await page.evaluate(() => { window.__aud = []; const o = []; for (const b of document.querySelectorAll(".wi[data-i] button")) { o.push(+b.closest(".wi").dataset.i); b.click() } return o });
+      const used = await page.evaluate(() => window.__aud), root = new URL("../", page.url());
+      check(used.length === V.length && new Set(order).size === V.length && used.every((u, n) => new URL(u, page.url()).href === new URL(V[order[n]][6], root).href), `${tag}: play buttons request the wrong audio`);
+      if (vname === "mobile") for (const c of [...new Set(V.map(e => e[6]))]) { const r = await page.request.get(new URL(c, root).href);
+        check(r.status() === 200 && /audio\/mpeg/.test(r.headers()["content-type"] || "") && (await r.body()).length > 1000, `${tag}: audio ${c} -> ${r.status()}`) }
+      // topic jump menu
+      for (const h of await page.$$eval("#vtoc a", a => a.map(x => x.getAttribute("href")))) check(await page.$(h) !== null, `${tag}: jump link ${h} has no target`);
+      check(await page.$$eval("#vtoc a", a => a.length) === (await page.evaluate(() => TOPICS.length)), `${tag}: jump menu does not list every topic`);
+      // search: with and without tone marks (also decomposed input), English, and no-match
+      const find = async (q, vi) => { await page.fill("#vsearch", q); const r = await rows(); const names = r.map(i => V[i][1]);
+        check(names.includes(vi), `${tag}: search "${q}" does not find ${vi}`); check(r.length < V.length, `${tag}: search "${q}" does not filter`); return r };
+      await find("cam on", "Cảm ơn"); await find("cảm ơn".normalize("NFD"), "Cảm ơn"); await find("dau", "đâu"); await find("CA PHE", "cà phê");
+      await find("coffee", "cà phê"); await find("tháng", "tháng Tám"); const r1 = await find("ngon qua", "Ngon quá!");
+      check(r1.every(i => /ngon qua/.test(V[i][1].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())), `${tag}: search "ngon qua" shows unrelated rows`);
+      await page.fill("#vsearch", "zzqx"); check((await rows()).length === 0 && await page.isVisible("#vnone"), `${tag}: no-match message`);
+      await page.screenshot({ path: path.join(SHOTS, `${vname}-${pg.replace(/\//g, "_")}-search.png`) });
+      await page.fill("#vsearch", ""); check((await rows()).length === V.length && !(await page.isVisible("#vnone")) && await page.isVisible("#vtoc"), `${tag}: clearing the search does not restore the list`);
+      // A–Z sort and back
+      await page.click("#vsort"); const az = await rows(); const azk = await page.evaluate(r => r.map(i => fold(VOCAB[i][1])), az);
+      check(/A–Z/.test(await page.textContent("#vsort")) && az.length === V.length && azk.every((x, n) => !n || azk[n - 1].localeCompare(x, "vi") <= 0), `${tag}: A–Z sort ${azk.slice(0, 8).join(",")}`);
+      for (const h of await page.$$eval("#vtoc a", a => a.map(x => x.getAttribute("href")))) check(await page.$(h) !== null, `${tag}: A–Z jump link ${h} has no target`);
+      await page.fill("#vsearch", "dong"); check((await rows()).some(i => V[i][1] === "đồng"), `${tag}: search in A–Z mode`); await page.fill("#vsearch", "");
+      await page.click("#vsort"); check(/topic/.test(await page.textContent("#vsort")) && await page.$("#t-greet") !== null, `${tag}: back to topic sort`);
+      // Hide guide
+      await page.click("#bro"); check(/Show guide/.test(await page.textContent("#bro")) && !(await page.locator(".wi .ro").first().isVisible()), `${tag}: Hide guide toggle`); await page.click("#bro");
+      check(await page.locator(".wi .ro").first().isVisible(), `${tag}: Show guide toggle`);
+      // flashcard quiz: answers are right, all-correct gives full marks, wrong answers are rejected
+      const runQ = async good => { const Q = await page.evaluate(() => QUIZ); check(Q.length === 10, `${tag}: quiz has ${Q.length} questions`);
+        for (const [k, q] of Q.entries()) { check(q.choices[q.answer] === V[q.i][3] && new Set(q.choices).size === q.choices.length && q.choices.length === 3, `${tag}: quiz Q${k + 1} choices/answer wrong`);
+          await page.locator(`.qq:has(#qr${k}) .ch button`).nth(good ? q.answer : (q.answer + 1) % 3).click(); const t = await page.textContent(`#qr${k}`);
+          check(good ? /Correct/.test(t) : (!/Correct/.test(t) && /Not quite/.test(t)), `${tag}: quiz Q${k + 1} ${good ? "right answer not accepted" : "wrong answer accepted"}: ${t}`) } };
+      await runQ(true); const sc = await page.textContent("#qscore"); check(sc.includes("10 / 10") && /Perfect/.test(sc), `${tag}: score "${sc}"`);
+      check(/Best saved score: 10/.test(await page.textContent("#qbest")), `${tag}: best score not saved`);
+      await page.screenshot({ path: path.join(SHOTS, `${vname}-${pg.replace(/\//g, "_")}-quizdone.png`), fullPage: true });
+      await page.click("#qnew"); check((await page.textContent("#qscore")).includes("0 / 10"), `${tag}: New quiz does not reset`); await runQ(false);
+      check(!(await page.evaluate(() => window.__tts || 0)), `${tag}: fell back to browser TTS (missing mp3?)`);
+    } else if (pg.startsWith("reference/")) {
       const R = await page.evaluate(() => ({ PAGE, SECTIONS, Q }));
       const exp = []; R.SECTIONS.forEach((sec, k) => { sec.items.forEach((_, j) => exp.push(`s${k}_i${j}`)); (sec.examples || []).forEach((_, j) => exp.push(`s${k}_e${j}`)) });
       R.Q.forEach((q, k) => { check(!!q.say, `${tag}: Q${k + 1} has no audio`); if (q.say) exp.push(`q${k}`) });

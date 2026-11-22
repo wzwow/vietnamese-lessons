@@ -1,0 +1,383 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
+h1{font-size:26px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}h2.sh{font-size:20px;margin:30px 0 4px}p.shd{color:#666;margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
+.jp{font-size:30px;font-weight:600}.ro{color:#b5452b;font-style:italic;margin:4px 0}.en{font-size:17px;margin-bottom:12px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.part{background:#f1ede4;border-radius:10px;padding:8px 10px;text-align:center;cursor:pointer}
+.part b{display:block;font-size:18px}.part small{color:#666}
+.note{font-size:14px;color:#555;border-left:3px solid #e0c9a6;padding-left:10px;margin:10px 0}
+button{border:0;border-radius:999px;padding:10px 16px;margin:6px 6px 0 0;font-size:15px;cursor:pointer;background:#222;color:#fff}
+button.alt{background:#e9e4da;color:#222}button.sm{padding:6px 12px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+.res{margin-top:10px;font-size:15px;min-height:20px}.ok{color:#2a7a3a}.bad{color:#b5452b}
+/* progress */
+.pips{display:flex;gap:6px;margin-bottom:10px}.pips i{flex:1;font-style:normal;text-align:center;font-size:12px;padding:5px 0;border-radius:999px;background:#f1ede4;color:#777}
+.pips i.on{background:#222;color:#fff}.pips i.done{background:#e0c9a6;color:#222}
+.bar{height:10px;background:#f1ede4;border-radius:999px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:#b5452b;border-radius:999px}
+.muted{color:#777;font-size:13px}
+@media(max-width:480px){.pips .pl{display:none}.pips i{font-size:13px}}
+/* warm-up */
+.wu{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.wu:last-child{border-bottom:0}
+.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}
+.rate button{background:#f1ede4;color:#222;padding:6px 10px;font-size:18px}.rate button.sel{background:#e0c9a6;outline:2px solid #b5452b}
+/* grammar */
+.pat{background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:600;text-align:center;margin-bottom:12px}
+.ex{background:#f1ede4;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}.ex b{font-size:19px}.ex .ro{margin:2px 0}
+.mis{font-size:14px;background:#fbeee9;border-radius:10px;padding:10px 12px;margin-top:12px}
+/* dialogue */
+.dl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.dl:last-child{border-bottom:0}
+.who{flex:0 0 58px;font-size:12px;font-weight:700;text-transform:uppercase;color:#777;padding-top:6px}.dl.you .who{color:#b5452b}
+.dl .tx{flex:1}.dl .tx b{font-size:19px}.dl .ro,.dl .den{font-size:14px}.dl .den{color:#555}
+.dl.playing{background:#fbf6ec;border-radius:10px}
+body.noro .dl .ro{display:none}body.noen .dl .den{display:none}
+.hid{display:none}.dl .yp{color:#777;font-style:italic}
+/* quiz */
+.qq{padding:12px 0;border-bottom:1px solid #eee}.qq:last-child{border-bottom:0}.qq .qp{font-size:17px;margin-bottom:6px}
+.ch button{background:#f1ede4;color:#222}.ch button.right{background:#2a7a3a;color:#fff}.ch button.wrong{background:#b5452b;color:#fff}
+.tiles button{background:#f1ede4;color:#222;font-size:18px}.ans{min-height:34px;font-size:20px;border-bottom:2px dashed #e0c9a6;margin:8px 0;padding:4px 0}
+.score{font-size:18px;font-weight:600;margin-top:10px}
+/* vocab */
+.vocab h2{font-size:17px;margin:0 0 10px}.vi{background:#f1ede4;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.vi:active{background:#e0c9a6}.vi b{font-size:19px}.vi .r{color:#b5452b;font-style:italic;font-size:13px}.vi small{display:block;color:#666;font-size:13px}
+@media(min-width:1200px){body{padding-right:260px!important;max-width:1280px!important}.vocab{position:fixed;top:24px;right:20px;width:220px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;margin:0}}
+.fin{text-align:center}.fin a{color:#b5452b;font-weight:600}
+/* reference page */
+.toc{display:flex;flex-wrap:wrap;gap:6px}.toc a{background:#f1ede4;border-radius:999px;padding:6px 12px;color:#222;text-decoration:none;font-size:14px}
+.wi{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.wi button{margin:0;flex:0 0 auto}.wi b{font-size:20px}.wi .ro{display:inline;margin:0 0 0 6px}.wi small{display:block;color:#555;font-size:14px}
+body.noro .ro{display:none!important}
+.typ{font-size:18px;padding:8px 12px;border:2px solid #e0c9a6;border-radius:10px;width:100%;max-width:320px;box-sizing:border-box;margin:6px 0}
+a.sm{color:#b5452b;font-size:14px}h2.sh{scroll-margin-top:70px}
+
+/* vocabulary page */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctl .typ{max-width:none;flex:1 1 220px;margin:0}.ctl button{margin:0}
+#vcount{width:100%}
+.wi .tx{flex:1;min-width:0}.wi a.from{color:#b5452b;font-size:12px;text-decoration:none;white-space:nowrap}.wi a.from:hover{text-decoration:underline}
+.wi.ph b{font-size:18px}.phh{font-size:13px;font-weight:700;text-transform:uppercase;color:#777;margin:14px 0 2px;letter-spacing:.03em}
+.wi:last-child{border-bottom:0}.hidden{display:none!important}#vnone{color:#777}
+</style></head><body>
+<div id="page"></div>
+<script>
+/*DATA*/
+const PAGE = "vocabulary";   // every word and phrase from the lessons. Audio reuses the lesson clips (paths relative to the repo root);
+                             // a word with no lesson clip gets reference/audio/vocabulary/<slug>.mp3 (HoaiMy, see README).
+const TITLE = "Vocabulary";
+const SUB = "Every word and phrase from the lessons so far, grouped by topic. Tap ▶ to hear it, or the lesson link to see it in context. Search works with or without tone marks. Guides follow the Northern (Hà Nội) accent.";
+const TOPICS = [
+ {id:"greet", title:"Greetings & politeness"},
+ {id:"intro", title:"Introductions & small talk"},
+ {id:"people", title:"Pronouns & people"},
+ {id:"q", title:"Question words"},
+ {id:"num", title:"Numbers & counting"},
+ {id:"money", title:"Money & shopping"},
+ {id:"food", title:"Food & drink"},
+ {id:"time", title:"Time"},
+ {id:"dates", title:"Days & dates"},
+ {id:"verbs", title:"Common verbs"},
+ {id:"adj", title:"Describing words"},
+ {id:"places", title:"Places & things"},
+ {id:"little", title:"Little words"},
+ {id:"tones", title:"Tone practice words (Lesson 1)"},
+];
+// Lessons an entry can link back to (file name without .html → title)
+const LESSONS = {
+ "lesson-1":"Lesson 1: The 6 tones & first greetings",
+ "lesson-2":"Lesson 2: Vowels",
+ "lesson-3":"Lesson 3: Consonants",
+ "lesson-4":"Lesson 4: Pronouns",
+ "lesson-5":"Lesson 5: Review — tones, vowels, consonants, pronouns",
+ "lesson-6":"Lesson 6: Numbers 0–10",
+ "lesson-7":"Lesson 7: Numbers to a million",
+ "lesson-8":"Lesson 8: là and có",
+ "lesson-9":"Lesson 9: Asking questions",
+ "lesson-10":"Lesson 10: Review — Foundations",
+ "lesson-11":"Lesson 11: Self-introduction",
+ "lesson-12":"Lesson 12: Small talk",
+ "lesson-13":"Lesson 13: Ordering coffee",
+ "lesson-14":"Lesson 14: Food & eating out",
+ "lesson-15":"Lesson 15: Review — intro, small talk, coffee, food",
+ "lesson-16":"Lesson 16: Paying",
+ "lesson-17":"Lesson 17: Telling the time",
+ "lesson-18":"Lesson 18: Days & dates",
+ "review-week-4":"Friday review: paying, time, days & dates",
+};
+// Each entry: [topic, Vietnamese, guide, English, kind (0 word, 1 phrase), lesson first taught, audio clip]
+const VOCAB = [
+ ["greet","Xin chào","sin chow","Hello.",1,"lesson-1","lessons/audio/lesson-1/p1.mp3"],
+ ["greet","xin","sin","please (polite word)",0,"lesson-1","lessons/audio/lesson-1/p1_w0.mp3"],
+ ["greet","chào","chow","hello / to greet",0,"lesson-1","lessons/audio/lesson-1/p1_w1.mp3"],
+ ["greet","Cảm ơn","gahm uhn","Thank you.",1,"lesson-1","lessons/audio/lesson-1/p2.mp3"],
+ ["greet","cảm","gahm","to feel",0,"lesson-1","lessons/audio/lesson-1/p2_w0.mp3"],
+ ["greet","ơn","uhn","favour",0,"lesson-1","lessons/audio/lesson-1/p2_w1.mp3"],
+ ["greet","Không sao","khohm sow","No problem.",1,"lesson-1","lessons/audio/lesson-1/p3.mp3"],
+ ["greet","xin lỗi","sin loy","sorry / excuse me",0,"lesson-5","lessons/audio/lesson-5/v0.mp3"],
+ ["greet","Rất vui được gặp bạn.","zuht vooy duh-uhk gahp bahn","Nice to meet you.",1,"lesson-11","lessons/audio/lesson-11/p4.mp3"],
+ ["greet","Rất vui được gặp anh.","zuht vooy duh-uhk gahp ahn","Nice to meet you. (to an older man)",1,"lesson-4","lessons/audio/lesson-4/p4.mp3"],
+ ["greet","được gặp","duh-uhk gahp","to get to meet",0,"lesson-11","lessons/audio/lesson-11/p4_w2.mp3"],
+ ["greet","Hẹn gặp lại!","hen gahp lye","See you again!",1,"lesson-12","lessons/audio/lesson-12/p4.mp3"],
+ ["greet","hẹn","hen","to arrange / promise",0,"lesson-12","lessons/audio/lesson-12/p4_w0.mp3"],
+ ["greet","lại","lye","again",0,"lesson-12","lessons/audio/lesson-12/p4_w2.mp3"],
+ ["intro","Tôi tên là Minh.","toy tayn lah ming","My name is Minh.",1,"lesson-4","lessons/audio/lesson-4/p0.mp3"],
+ ["intro","Bạn tên là gì?","bahn tayn lah zee","What's your name?",1,"lesson-4","lessons/audio/lesson-4/p1.mp3"],
+ ["intro","tên","tayn","name",0,"lesson-4","lessons/audio/lesson-5/v4.mp3"],
+ ["intro","Minh","ming","Minh (a name)",0,"lesson-4","lessons/audio/lesson-4/p0_w3.mp3"],
+ ["intro","Mai","my","Mai (a name)",0,"lesson-11","lessons/audio/lesson-11/p0_w3.mp3"],
+ ["intro","Xin chào, tôi là Mai.","sin chow, toy lah my","Hello, I'm Mai.",1,"lesson-11","lessons/audio/lesson-11/p0.mp3"],
+ ["intro","Bạn đến từ đâu?","bahn dayn tuh dow","Where are you from?",1,"lesson-11","lessons/audio/lesson-11/p1.mp3"],
+ ["intro","đến từ","dayn tuh","to come from",0,"lesson-11","lessons/audio/lesson-11/v0.mp3"],
+ ["intro","Tôi đang học tiếng Việt.","toy dahng hohk tee-uhng vee-uht","I'm learning Vietnamese.",1,"lesson-11","lessons/audio/lesson-11/p2.mp3"],
+ ["intro","tiếng Việt","tee-uhng vee-uht","Vietnamese (language)",0,"lesson-11","lessons/audio/lesson-11/v2.mp3"],
+ ["intro","Tôi làm việc ở một công ty.","toy lahm vee-uhk uh moht gohng tee","I work at a company.",1,"lesson-11","lessons/audio/lesson-11/p3.mp3"],
+ ["intro","Tôi là sinh viên.","toy lah sing vee-uhn","I am a student.",1,"lesson-8","lessons/audio/lesson-8/p0.mp3"],
+ ["intro","sinh viên","sing vee-uhn","(university) student",0,"lesson-8","lessons/audio/lesson-8/p0_w2.mp3"],
+ ["intro","bác sĩ","bahk see","doctor",0,"lesson-8","lessons/audio/lesson-8/p2_w1.mp3"],
+ ["intro","Tôi không phải là bác sĩ.","toy khohm fie lah bahk see","I'm not a doctor.",1,"lesson-8","lessons/audio/lesson-8/p2.mp3"],
+ ["intro","Đây là bạn tôi.","day lah bahn toy","This is my friend.",1,"lesson-8","lessons/audio/lesson-8/p1.mp3"],
+ ["intro","bạn tôi","bahn toy","my friend (lit. friend + me)",0,"lesson-8","lessons/audio/lesson-8/p1_w2.mp3"],
+ ["intro","Bạn khỏe không?","bahn khweh khohm","How are you?",1,"lesson-12","lessons/audio/lesson-12/p0.mp3"],
+ ["intro","Anh khỏe không?","ahn khweh khohm","How are you? (to an older man)",1,"lesson-4","lessons/audio/lesson-4/p2.mp3"],
+ ["intro","Em khỏe, cảm ơn chị.","em khweh, gahm uhn chee","I'm fine, thank you. (younger person to an older woman)",1,"lesson-4","lessons/audio/lesson-4/p3.mp3"],
+ ["intro","Tôi khỏe, cảm ơn. Còn bạn?","toy khweh, gahm uhn. gawn bahn","I'm fine, thanks. And you?",1,"lesson-12","lessons/audio/lesson-12/p1.mp3"],
+ ["intro","còn bạn","gawn bahn","and you?",0,"lesson-12","lessons/audio/lesson-12/p1_w3.mp3"],
+ ["intro","Hôm nay trời đẹp quá!","hohm nigh chuh-ee dep kwah","The weather is so nice today!",1,"lesson-12","lessons/audio/lesson-12/p2.mp3"],
+ ["intro","trời","chuh-ee","sky / weather",0,"lesson-12","lessons/audio/lesson-12/v3.mp3"],
+ ["intro","cuối tuần","kwoy twuhn","weekend",0,"lesson-12","lessons/audio/lesson-12/v5.mp3"],
+ ["intro","Cuối tuần bạn làm gì?","kwoy twuhn bahn lahm zee","What do you do on the weekend?",1,"lesson-12","lessons/audio/lesson-12/p3.mp3"],
+ ["intro","Khi nào bạn rảnh?","khee now bahn zahn","When are you free?",1,"lesson-9","lessons/audio/lesson-9/p4.mp3"],
+ ["intro","Tôi không hiểu.","toy khohm hyew","I don't understand.",1,"lesson-3","lessons/audio/lesson-3/p3.mp3"],
+ ["intro","Bạn đi đâu?","bahn dee dow","Where are you going?",1,"lesson-3","lessons/audio/lesson-3/p0.mp3"],
+ ["intro","Số điện thoại của bạn là gì?","soh dee-uhn twai goo-uh bahn lah zee","What's your phone number?",1,"lesson-6","lessons/audio/lesson-6/p4.mp3"],
+ ["intro","Tôi có một con mèo.","toy gaw moht gawn meh-oo","I have a cat.",1,"lesson-8","lessons/audio/lesson-8/p3.mp3"],
+ ["people","tôi","toy","I / me (neutral, polite)",0,"lesson-3","lessons/audio/lesson-4/v0.mp3"],
+ ["people","bạn","bahn","you (friend / peer) · friend",0,"lesson-3","lessons/audio/lesson-4/v1.mp3"],
+ ["people","anh","ahn","you (to an older man) · lit. older brother",0,"lesson-4","lessons/audio/lesson-4/v2.mp3"],
+ ["people","chị","chee","you (to an older woman) · lit. older sister",0,"lesson-4","lessons/audio/lesson-4/v3.mp3"],
+ ["people","em","em","you / I (younger person) · lit. younger sibling",0,"lesson-4","lessons/audio/lesson-4/v4.mp3"],
+ ["q","gì","zee (North) · yee (South)","what",0,"lesson-3","lessons/audio/lesson-3/v1.mp3"],
+ ["q","ai","eye","who",0,"lesson-9","lessons/audio/lesson-9/v1.mp3"],
+ ["q","đâu","dow","where",0,"lesson-3","lessons/audio/lesson-5/v5.mp3"],
+ ["q","khi nào","khee now","when",0,"lesson-9","lessons/audio/lesson-9/v3.mp3"],
+ ["q","tại sao","tie sow","why",0,"lesson-9","lessons/audio/lesson-9/v4.mp3"],
+ ["q","sao","sow","why · matter (as in không sao)",0,"lesson-1","lessons/audio/lesson-1/p3_w1.mp3"],
+ ["q","mấy","may","how many (small numbers) / what",0,"lesson-6","lessons/audio/lesson-6/v2.mp3"],
+ ["q","bao nhiêu","bow nyew","how many / how much",0,"lesson-6","lessons/audio/lesson-6/v5.mp3"],
+ ["q","có … không","gaw … khohm","is there …? / do you have …?",0,"lesson-8","lessons/audio/lesson-8/p4_w1.mp3"],
+ ["q","được không","duh-uhk khohm","is it possible? / can you?",0,"lesson-16","lessons/audio/lesson-16/p3_w1.mp3"],
+ ["q","Đây là cái gì?","day lah gai zee","What is this?",1,"lesson-9","lessons/audio/lesson-9/p0.mp3"],
+ ["q","Đó là ai?","daw lah eye","Who is that?",1,"lesson-9","lessons/audio/lesson-9/p2.mp3"],
+ ["num","một","moht","1 one · a",0,"lesson-6","lessons/audio/lesson-6/p0_w0.mp3"],
+ ["num","hai","high","2 two",0,"lesson-6","lessons/audio/lesson-6/p0_w1.mp3"],
+ ["num","ba","bah","3 three",0,"lesson-6","lessons/audio/lesson-6/p0_w2.mp3"],
+ ["num","bốn","bohn","4 four",0,"lesson-6","lessons/audio/lesson-6/p0_w3.mp3"],
+ ["num","năm","nahm","5 five",0,"lesson-6","lessons/audio/lesson-6/p0_w4.mp3"],
+ ["num","sáu","sow","6 six",0,"lesson-6","lessons/audio/lesson-6/p1_w0.mp3"],
+ ["num","bảy","bigh","7 seven",0,"lesson-6","lessons/audio/lesson-6/p1_w1.mp3"],
+ ["num","tám","tahm","8 eight",0,"lesson-6","lessons/audio/lesson-6/p1_w2.mp3"],
+ ["num","chín","cheen","9 nine",0,"lesson-6","lessons/audio/lesson-6/p1_w3.mp3"],
+ ["num","mười","muh-ee","10 ten",0,"lesson-6","lessons/audio/lesson-6/v1.mp3"],
+ ["num","mười lăm","muh-ee lahm","15 fifteen",0,"lesson-7","lessons/audio/lesson-7/p0_w0.mp3"],
+ ["num","mươi","muh-uh-ee","-ty (20, 30 …) · flat tone",0,"lesson-7","lessons/audio/lesson-7/v0.mp3"],
+ ["num","lăm","lahm","5 after mười / mươi (15, 25 …)",0,"lesson-7","lessons/audio/lesson-7/v1.mp3"],
+ ["num","mốt","moht","1 after mươi (21, 31 …)",0,"lesson-7","lessons/audio/lesson-7/v2.mp3"],
+ ["num","hai mươi","high muh-uh-ee","20 twenty",0,"lesson-7","lessons/audio/lesson-7/p0_w1.mp3"],
+ ["num","hai mươi mốt","high muh-uh-ee moht","21 twenty-one",0,"lesson-7","lessons/audio/lesson-7/p0_w2.mp3"],
+ ["num","năm mươi","nahm muh-uh-ee","50 fifty",0,"lesson-7","lessons/audio/lesson-7/p3_w0.mp3"],
+ ["num","trăm","chahm","hundred",0,"lesson-7","lessons/audio/lesson-7/v3.mp3"],
+ ["num","một trăm","moht chahm","100 one hundred",0,"lesson-7","lessons/audio/lesson-7/p1_w0.mp3"],
+ ["num","hai trăm","high chahm","200 two hundred",0,"lesson-7","lessons/audio/lesson-7/p4_w0.mp3"],
+ ["num","nghìn","ngeen","thousand (South: ngàn)",0,"lesson-7","lessons/audio/lesson-7/v4.mp3"],
+ ["num","một nghìn","moht ngeen","1,000 one thousand (South: một ngàn)",0,"lesson-7","lessons/audio/lesson-7/p1_w1.mp3"],
+ ["num","triệu","chee-yeh-oo","million",0,"lesson-7","lessons/audio/lesson-7/v5.mp3"],
+ ["num","một triệu","moht chee-yeh-oo","1,000,000 one million",0,"lesson-7","lessons/audio/lesson-7/p1_w2.mp3"],
+ ["num","số","soh","number",0,"lesson-6","lessons/audio/lesson-6/v4.mp3"],
+ ["num","cái","gai","counting word for things",0,"lesson-6","lessons/audio/lesson-6/v3.mp3"],
+ ["num","con","gawn","counting word for animals",0,"lesson-8","lessons/audio/lesson-8/v4.mp3"],
+ ["num","Một, hai, ba, bốn, năm.","moht, high, bah, bohn, nahm","One, two, three, four, five.",1,"lesson-6","lessons/audio/lesson-6/p0.mp3"],
+ ["num","Sáu, bảy, tám, chín, mười.","sow, bigh, tahm, cheen, muh-ee","Six, seven, eight, nine, ten.",1,"lesson-6","lessons/audio/lesson-6/p1.mp3"],
+ ["num","Mười lăm, hai mươi, hai mươi mốt.","muh-ee lahm, high muh-uh-ee, high muh-uh-ee moht","Fifteen, twenty, twenty-one.",1,"lesson-7","lessons/audio/lesson-7/p0.mp3"],
+ ["num","Một trăm, một nghìn, một triệu.","moht chahm, moht ngeen, moht chee-yeh-oo","One hundred, one thousand, one million.",1,"lesson-7","lessons/audio/lesson-7/p1.mp3"],
+ ["num","Mấy cái?","may gai","How many?",1,"lesson-6","lessons/audio/lesson-6/p3.mp3"],
+ ["num","Cho tôi hai cái.","chaw toy high gai","Two, please. (lit. give me two)",1,"lesson-6","lessons/audio/lesson-6/p2.mp3"],
+ ["money","tiền","tee-uhn","money",0,"lesson-7","lessons/audio/lesson-16/v0.mp3"],
+ ["money","đồng","dohm","đồng (₫, the currency)",0,"lesson-7","lessons/audio/lesson-7/p3_w2.mp3"],
+ ["money","đắt","daht","expensive",0,"lesson-16","lessons/audio/lesson-16/v1.mp3"],
+ ["money","rẻ","zeh","cheap",0,"lesson-16","lessons/audio/lesson-16/v2.mp3"],
+ ["money","trả tiền","chah tee-uhn","to pay",0,"lesson-16","lessons/audio/lesson-16/v5.mp3"],
+ ["money","bớt","buht","to reduce / take off (the price)",0,"lesson-16","lessons/audio/lesson-16/p3_w0.mp3"],
+ ["money","tính tiền","ting tee-uhn","to calculate the bill",0,"lesson-16","lessons/audio/lesson-16/p4_w0.mp3"],
+ ["money","cái này","gai nigh","this one / this thing",0,"lesson-7","lessons/audio/lesson-7/p2_w0.mp3"],
+ ["money","Bao nhiêu tiền?","bow nyew tee-uhn","How much (money) is it?",1,"lesson-16","lessons/audio/lesson-16/p0.mp3"],
+ ["money","Cái này bao nhiêu?","gai nigh bow nyew","How much is this one?",1,"lesson-16","lessons/audio/lesson-16/p1.mp3"],
+ ["money","Cái này bao nhiêu tiền?","gai nigh bow nyew tee-uhn","How much is this?",1,"lesson-7","lessons/audio/lesson-7/p2.mp3"],
+ ["money","Đắt quá!","daht kwah","That's too expensive!",1,"lesson-16","lessons/audio/lesson-16/p2.mp3"],
+ ["money","Bớt được không?","buht duh-uhk khohm","Can you lower the price?",1,"lesson-16","lessons/audio/lesson-16/p3.mp3"],
+ ["money","Tính tiền giúp tôi.","ting tee-uhn zoop toy","Please give me the bill.",1,"lesson-16","lessons/audio/lesson-16/p4.mp3"],
+ ["money","Năm mươi nghìn đồng.","nahm muh-uh-ee ngeen dohm","Fifty thousand đồng.",1,"lesson-7","lessons/audio/lesson-7/p3.mp3"],
+ ["money","Hai trăm năm mươi nghìn.","high chahm nahm muh-uh-ee ngeen","Two hundred and fifty thousand (250,000).",1,"lesson-7","lessons/audio/lesson-7/p4.mp3"],
+ ["food","cà phê","kah fay","coffee",0,"lesson-8","lessons/audio/lesson-13/v0.mp3"],
+ ["food","trà","chah","tea",0,"lesson-3","lessons/audio/lesson-3/v5.mp3"],
+ ["food","trà đá","chah dah","iced tea",0,"lesson-3","lessons/audio/lesson-3/p4.mp3"],
+ ["food","đá","dah","ice",0,"lesson-3","lessons/audio/lesson-13/v2.mp3"],
+ ["food","sữa","suh-uh","milk",0,"lesson-13","lessons/audio/lesson-13/v1.mp3"],
+ ["food","đường","duh-uhng","sugar",0,"lesson-13","lessons/audio/lesson-13/v3.mp3"],
+ ["food","nước","nuh-uhk","water",0,"lesson-13","lessons/audio/lesson-13/v5.mp3"],
+ ["food","cơm","kuhm","rice",0,"lesson-14","lessons/audio/lesson-14/v1.mp3"],
+ ["food","phở","fuh","phở noodle soup",0,"lesson-14","lessons/audio/lesson-14/p2_w2.mp3"],
+ ["food","bò","baw","beef",0,"lesson-14","lessons/audio/lesson-14/p2_w3.mp3"],
+ ["food","món","mawn","dish",0,"lesson-14","lessons/audio/lesson-14/v5.mp3"],
+ ["food","món này","mawn nigh","this dish",0,"lesson-14","lessons/audio/lesson-14/p3_w0.mp3"],
+ ["food","thực đơn","tuhk duhn","menu",0,"lesson-14","lessons/audio/lesson-14/p0_w2.mp3"],
+ ["food","ly","lee","glass / cup (for drinks)",0,"lesson-13","lessons/audio/lesson-13/p0_w2.mp3"],
+ ["food","tô","toh","bowl (counting word)",0,"lesson-14","lessons/audio/lesson-14/p2_w1.mp3"],
+ ["food","sâm","sum","ginseng",0,"lesson-2","lessons/audio/lesson-2/p1_w1.mp3"],
+ ["food","mang đi","mahng dee","to take away",0,"lesson-13","lessons/audio/lesson-13/p3_w2.mp3"],
+ ["food","Cho tôi một ly cà phê.","chaw toy moht lee kah fay","Please give me a coffee.",1,"lesson-13","lessons/audio/lesson-13/p0.mp3"],
+ ["food","Cà phê sữa đá.","kah fay suh-uh dah","Iced coffee with milk.",1,"lesson-13","lessons/audio/lesson-13/p1.mp3"],
+ ["food","Không đường, ít đá.","khohm duh-uhng, eet dah","No sugar, less ice.",1,"lesson-13","lessons/audio/lesson-13/p2.mp3"],
+ ["food","Ở đây hay mang đi?","uh day high mahng dee","Here or to take away?",1,"lesson-13","lessons/audio/lesson-13/p3.mp3"],
+ ["food","Cho tôi thêm một ly nữa.","chaw toy taym moht lee nuh-uh","Please give me one more.",1,"lesson-13","lessons/audio/lesson-13/p4.mp3"],
+ ["food","Ở đây có cà phê không?","uh day gaw kah fay khohm","Is there coffee here?",1,"lesson-8","lessons/audio/lesson-8/p4.mp3"],
+ ["food","Cho tôi xem thực đơn.","chaw toy sem tuhk duhn","Please show me the menu.",1,"lesson-14","lessons/audio/lesson-14/p0.mp3"],
+ ["food","Món này là gì?","mawn nigh lah zee","What is this dish?",1,"lesson-14","lessons/audio/lesson-14/p1.mp3"],
+ ["food","Cho tôi một tô phở bò.","chaw toy moht toh fuh baw","Please give me a bowl of beef phở.",1,"lesson-14","lessons/audio/lesson-14/p2.mp3"],
+ ["food","Món này cay không?","mawn nigh kigh khohm","Is this dish spicy?",1,"lesson-14","lessons/audio/lesson-14/p3.mp3"],
+ ["food","Ngon quá!","ngawn kwah","So delicious!",1,"lesson-3","lessons/audio/lesson-3/p1.mp3"],
+ ["time","giờ","zuh","hour / o'clock",0,"lesson-17","lessons/audio/lesson-17/v0.mp3"],
+ ["time","phút","foot","minute",0,"lesson-17","lessons/audio/lesson-17/v1.mp3"],
+ ["time","sáng","sahng","morning",0,"lesson-17","lessons/audio/lesson-17/v2.mp3"],
+ ["time","chiều","chee-yeh-oo","afternoon",0,"lesson-17","lessons/audio/lesson-17/v3.mp3"],
+ ["time","tối","toy","evening / night",0,"lesson-17","lessons/audio/lesson-17/v4.mp3"],
+ ["time","rưỡi","zuh-uh-ee","half (past)",0,"lesson-17","lessons/audio/lesson-17/v5.mp3"],
+ ["time","bây giờ","bay zuh","now",0,"lesson-17","lessons/audio/lesson-17/p1_w0.mp3"],
+ ["time","rồi","zoy","already / now",0,"lesson-17","lessons/audio/lesson-17/p0_w2.mp3"],
+ ["time","lúc","look","at (a time)",0,"lesson-17","lessons/audio/lesson-17/p4_w1.mp3"],
+ ["time","mấy giờ","may zuh","what time",0,"lesson-17","lessons/audio/lesson-17/p3_w0.mp3"],
+ ["time","ba giờ","bah zuh","three o'clock",0,"lesson-17","lessons/audio/lesson-17/p1_w2.mp3"],
+ ["time","năm giờ","nahm zuh","five o'clock",0,"lesson-17","lessons/audio/lesson-17/p4_w2.mp3"],
+ ["time","Mấy giờ rồi?","may zuh zoy","What time is it?",1,"lesson-17","lessons/audio/lesson-17/p0.mp3"],
+ ["time","Bây giờ là ba giờ.","bay zuh lah bah zuh","It is three o'clock now.",1,"lesson-17","lessons/audio/lesson-17/p1.mp3"],
+ ["time","Tám giờ rưỡi.","tahm zuh zuh-uh-ee","Half past eight (8:30).",1,"lesson-17","lessons/audio/lesson-17/p2.mp3"],
+ ["time","Mấy giờ mở cửa?","may zuh muh guh-uh","What time does it open?",1,"lesson-17","lessons/audio/lesson-17/p3.mp3"],
+ ["time","Hẹn gặp lúc năm giờ.","hen gahp look nahm zuh","See you at five o'clock.",1,"lesson-17","lessons/audio/lesson-17/p4.mp3"],
+ ["dates","hôm nay","hohm nigh","today",0,"lesson-12","lessons/audio/lesson-12/v2.mp3"],
+ ["dates","hôm qua","hohm kwah","yesterday",0,"lesson-18","lessons/audio/lesson-18/v2.mp3"],
+ ["dates","ngày mai","ngigh my","tomorrow",0,"lesson-18","lessons/audio/lesson-18/v1.mp3"],
+ ["dates","ngày","ngigh","day / date",0,"lesson-18","lessons/audio/lesson-18/v3.mp3"],
+ ["dates","tháng","tahng","month",0,"lesson-18","lessons/audio/lesson-18/v4.mp3"],
+ ["dates","thứ","tuh","day of the week (thứ + number)",0,"review-week-4","lessons/audio/review-week-4/v4.mp3"],
+ ["dates","thứ mấy","tuh may","which day (of the week)",0,"lesson-18","lessons/audio/lesson-18/p0_w2.mp3"],
+ ["dates","thứ Hai","tuh high","Monday",0,"lesson-18","lessons/audio/lesson-18/p1_w2.mp3"],
+ ["dates","Chủ nhật","choo nyuht","Sunday",0,"lesson-18","lessons/audio/lesson-18/v5.mp3"],
+ ["dates","ngày mười lăm","ngigh muh-ee lahm","the 15th (day)",0,"lesson-18","lessons/audio/lesson-18/p4_w0.mp3"],
+ ["dates","tháng Tám","tahng tahm","August (month eight)",0,"lesson-18","lessons/audio/lesson-18/p4_w1.mp3"],
+ ["dates","Hôm nay là thứ mấy?","hohm nigh lah tuh may","What day is it today?",1,"lesson-18","lessons/audio/lesson-18/p0.mp3"],
+ ["dates","Hôm nay là thứ Hai.","hohm nigh lah tuh high","Today is Monday.",1,"lesson-18","lessons/audio/lesson-18/p1.mp3"],
+ ["dates","Hôm qua là Chủ nhật.","hohm kwah lah choo nyuht","Yesterday was Sunday.",1,"lesson-18","lessons/audio/lesson-18/p2.mp3"],
+ ["dates","Hôm nay là ngày bao nhiêu?","hohm nigh lah ngigh bow nyew","What's the date today?",1,"lesson-18","lessons/audio/lesson-18/p3.mp3"],
+ ["dates","Ngày mười lăm tháng Tám.","ngigh muh-ee lahm tahng tahm","The fifteenth of August.",1,"lesson-18","lessons/audio/lesson-18/p4.mp3"],
+ ["verbs","là","lah","to be (am / is / are: links two nouns)",0,"lesson-4","lessons/audio/lesson-8/v0.mp3"],
+ ["verbs","không phải là","khohm fie lah","is not (negative of là)",0,"lesson-8","lessons/audio/lesson-8/v1.mp3"],
+ ["verbs","có","gaw","to have / there is",0,"lesson-8","lessons/audio/lesson-8/v2.mp3"],
+ ["verbs","không có","khohm gaw","don't have / there isn't",0,"lesson-8","lessons/audio/lesson-8/v3.mp3"],
+ ["verbs","ở","uh","to be at · at",0,"lesson-3","lessons/audio/lesson-3/p2_w1.mp3"],
+ ["verbs","đi","dee","to go",0,"lesson-3","lessons/audio/lesson-3/v0.mp3"],
+ ["verbs","ăn","an","to eat",0,"lesson-2","lessons/audio/lesson-14/v0.mp3"],
+ ["verbs","uống","oo-uhng","to drink",0,"lesson-13","lessons/audio/lesson-13/v4.mp3"],
+ ["verbs","học","hohk","to study / learn",0,"lesson-11","lessons/audio/lesson-11/v1.mp3"],
+ ["verbs","làm","lahm","to do / make",0,"lesson-12","lessons/audio/lesson-12/p3_w2.mp3"],
+ ["verbs","làm việc","lahm vee-uhk","to work",0,"lesson-11","lessons/audio/lesson-11/v3.mp3"],
+ ["verbs","hiểu","hyew","to understand",0,"lesson-3","lessons/audio/lesson-5/v3.mp3"],
+ ["verbs","gặp","gahp","to meet",0,"lesson-4","lessons/audio/lesson-4/p4_w3.mp3"],
+ ["verbs","hẹn gặp","hen gahp","to arrange to meet",0,"lesson-17","lessons/audio/lesson-17/p4_w0.mp3"],
+ ["verbs","cho","chaw","to give",0,"lesson-6","lessons/audio/lesson-6/p2_w0.mp3"],
+ ["verbs","cho tôi","chaw toy","give me / let me",0,"lesson-13","lessons/audio/lesson-15/v2.mp3"],
+ ["verbs","xem","sem","to look at / see",0,"lesson-14","lessons/audio/lesson-14/p0_w1.mp3"],
+ ["verbs","giúp","zoop","to help",0,"lesson-16","lessons/audio/lesson-16/p4_w1.mp3"],
+ ["verbs","mở cửa","muh guh-uh","to open (the door)",0,"lesson-17","lessons/audio/lesson-17/p3_w1.mp3"],
+ ["adj","khỏe","khweh","well / healthy",0,"lesson-4","lessons/audio/lesson-4/v5.mp3"],
+ ["adj","ngon","ngawn","delicious / tasty",0,"lesson-3","lessons/audio/lesson-3/v2.mp3"],
+ ["adj","cay","kigh","spicy",0,"lesson-14","lessons/audio/lesson-14/v4.mp3"],
+ ["adj","đẹp","dep","beautiful / nice",0,"lesson-12","lessons/audio/lesson-12/v4.mp3"],
+ ["adj","vui","vooy","happy / glad",0,"lesson-4","lessons/audio/lesson-11/v5.mp3"],
+ ["adj","rảnh","zahn (North) · rahn (South)","free (not busy)",0,"lesson-9","lessons/audio/lesson-9/v5.mp3"],
+ ["adj","rất","zuht (North) · ruht (South)","very (before the word)",0,"lesson-4","lessons/audio/lesson-4/p4_w0.mp3"],
+ ["adj","quá","kwah","so / too (after the word)",0,"lesson-3","lessons/audio/lesson-15/v4.mp3"],
+ ["places","nhà","nyah","house",0,"lesson-3","lessons/audio/lesson-3/v3.mp3"],
+ ["places","nhà vệ sinh","nyah vay sing","restroom / toilet",0,"lesson-3","lessons/audio/lesson-3/p2_w0.mp3"],
+ ["places","Nhà vệ sinh ở đâu?","nyah vay sing uh dow","Where is the restroom?",1,"lesson-3","lessons/audio/lesson-3/p2.mp3"],
+ ["places","ở đây","uh day","here (at this place)",0,"lesson-8","lessons/audio/lesson-8/p4_w0.mp3"],
+ ["places","công ty","gohng tee","company",0,"lesson-11","lessons/audio/lesson-11/v4.mp3"],
+ ["places","điện thoại","dee-uhn twai","telephone",0,"lesson-6","lessons/audio/lesson-6/p4_w1.mp3"],
+ ["places","thư","t'uh","letter / email",0,"lesson-2","lessons/audio/lesson-2/p3_w1.mp3"],
+ ["places","mèo","meh-oo","cat",0,"lesson-8","lessons/audio/lesson-8/v5.mp3"],
+ ["little","không","khohm","no / not · 0 zero · yes/no question word",0,"lesson-1","lessons/audio/lesson-3/v4.mp3"],
+ ["little","đây","day","this (here)",0,"lesson-8","lessons/audio/lesson-8/p1_w0.mp3"],
+ ["little","đó","daw","that (there)",0,"lesson-9","lessons/audio/lesson-9/p2_w0.mp3"],
+ ["little","này","nigh","this (after a noun)",0,"lesson-14","lessons/audio/lesson-14/p1_w1.mp3"],
+ ["little","của","goo-uh","of (belonging)",0,"lesson-6","lessons/audio/lesson-6/p4_w2.mp3"],
+ ["little","đang","dahng","(in the middle of) -ing",0,"lesson-11","lessons/audio/lesson-11/p2_w0.mp3"],
+ ["little","hay","high","or",0,"lesson-13","lessons/audio/lesson-13/p3_w1.mp3"],
+ ["little","ít","eet","a little / less",0,"lesson-13","lessons/audio/lesson-13/p2_w2.mp3"],
+ ["little","thêm","taym","more / extra",0,"lesson-13","lessons/audio/lesson-13/p4_w0.mp3"],
+ ["little","nữa","nuh-uh","more / again",0,"lesson-13","lessons/audio/lesson-13/p4_w2.mp3"],
+ ["little","được","duh-uhk","to get to / can",0,"lesson-4","lessons/audio/lesson-4/p4_w2.mp3"],
+ ["tones","ma","mah","ghost · ngang tone (flat)",0,"lesson-1","lessons/audio/lesson-1/v0.mp3"],
+ ["tones","má","mah","mother (Southern; North says mẹ) · sắc tone (rising)",0,"lesson-1","lessons/audio/lesson-1/v1.mp3"],
+ ["tones","mà","mah","but · huyền tone (falling)",0,"lesson-1","lessons/audio/lesson-1/v2.mp3"],
+ ["tones","mả","mah","tomb · hỏi tone (dipping)",0,"lesson-1","lessons/audio/lesson-1/v3.mp3"],
+ ["tones","mã","mah","horse (formal) · ngã tone (rising, broken)",0,"lesson-1","lessons/audio/lesson-1/v4.mp3"],
+ ["tones","mạ","mah","rice seedling · nặng tone (heavy, cut short)",0,"lesson-1","lessons/audio/lesson-1/v5.mp3"],
+];
+/*END DATA*/
+// ---------- vocabulary-page engine (edit the data block above, not this) ----------
+const $=id=>document.getElementById(id);
+const ROOT=new URL("../",location.href);
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let cur;
+function viVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>/hoai ?my|female|woman|linh|an\b/i.test(v.name))||vs[0]||null}
+function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";u.rate=.85;const vv=viVoice();if(vv)u.voice=vv;speechSynthesis.speak(u)}
+function play(i){const e=VOCAB[i];if(cur)cur.pause();speechSynthesis.cancel();const a=new Audio(new URL(e[6],ROOT).href);cur=a;let fb=false;const fall=()=>{if(!fb){fb=true;speak(e[1])}};a.onerror=fall;a.play().catch(fall)}
+// search key: NFC, lower case, tone marks and đ removed, punctuation dropped
+const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d").toLowerCase().replace(/[?!.,…:;"'“”‘’()·/]/g," ").replace(/\s+/g," ").trim();
+const KEY=VOCAB.map(e=>fold(e[1])+" | "+fold(e[3])+" | "+fold(e[2]));
+const lname=l=>l.startsWith("lesson-")?"Lesson "+l.slice(7):"Friday review";
+function row(e,i){return `<div class="wi${e[4]?" ph":""}" data-i="${i}"><button class="sm" aria-label="Play ${e[1]}" onclick="play(${i})">▶</button><div class="tx"><b lang="vi">${e[1]}</b><span class="ro">${e[2]}</span><small>${e[3]} · <a class="from" href="../lessons/${e[5]}.html" title="${LESSONS[e[5]]||""}">${lname(e[5])}</a></small></div></div>`}
+let AZ=false;
+const sortVi=(a,b)=>fold(VOCAB[a][1]).localeCompare(fold(VOCAB[b][1]),"vi")||VOCAB[a][1].localeCompare(VOCAB[b][1],"vi");
+function list(){const idx=VOCAB.map((_,i)=>i);
+ if(!AZ)return `<div class="card toc" id="vtoc">${TOPICS.map(t=>`<a href="#t-${t.id}">${t.title}</a>`).join("")}</div>`+TOPICS.map(t=>{const w=idx.filter(i=>VOCAB[i][0]===t.id&&!VOCAB[i][4]),p=idx.filter(i=>VOCAB[i][0]===t.id&&VOCAB[i][4]);
+  return `<section class="grp" id="g-${t.id}"><h2 class="sh" id="t-${t.id}">${t.title} <span class="muted gc">(${w.length+p.length})</span></h2><div class="card">${w.map(i=>row(VOCAB[i],i)).join("")}${p.length?`<div class="phh">Phrases</div>`+p.map(i=>row(VOCAB[i],i)).join(""):""}</div></section>`}).join("");
+ const s=idx.sort(sortVi),L={};for(const i of s){const c=fold(VOCAB[i][1])[0].toUpperCase();(L[c]=L[c]||[]).push(i)}
+ return `<div class="card toc" id="vtoc">${Object.keys(L).map(c=>`<a href="#t-${c}">${c}</a>`).join("")}</div>`+Object.entries(L).map(([c,a])=>`<section class="grp" id="g-${c}"><h2 class="sh" id="t-${c}">${c}</h2><div class="card">${a.map(i=>row(VOCAB[i],i)).join("")}</div></section>`).join("")}
+function filter(){const q=fold($("vsearch").value);let n=0;
+ document.querySelectorAll(".wi[data-i]").forEach(r=>{const ok=!q||KEY[+r.dataset.i].includes(q);r.classList.toggle("hidden",!ok);if(ok)n++});
+ document.querySelectorAll(".grp").forEach(g=>{const vis=g.querySelectorAll(".wi:not(.hidden)").length;g.classList.toggle("hidden",!vis);const gc=g.querySelector(".gc");if(gc)gc.textContent="("+vis+")";const h=g.querySelector(".phh");if(h){const nx=[...g.querySelectorAll(".phh ~ .wi")];h.classList.toggle("hidden",!nx.some(x=>!x.classList.contains("hidden")))}});
+ $("vtoc").classList.toggle("hidden",!!q);$("vnone").classList.toggle("hidden",n>0);
+ $("vcount").textContent=q?`${n} of ${VOCAB.length} entries match`:`${VOCAB.length} entries · ${VOCAB.filter(e=>!e[4]).length} words, ${VOCAB.filter(e=>e[4]).length} phrases`}
+function render(){$("vlist").innerHTML=list();filter()}
+function toggleSort(){AZ=!AZ;$("vsort").textContent=AZ?"Sort: A–Z":"Sort: by topic";render()}
+// ---------- flashcard quiz: 10 random words, pick the meaning ----------
+let QUIZ=[],qDone={},qRight=0;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeQuiz(){const words=VOCAB.map((e,i)=>i).filter(i=>!VOCAB[i][4]&&VOCAB[i][0]!=="tones");
+ QUIZ=shuffle(words).slice(0,10).map(i=>{const pool=shuffle(words.filter(j=>VOCAB[j][3]!==VOCAB[i][3]&&VOCAB[j][1]!==VOCAB[i][1]));const ds=[];for(const j of pool){if(!ds.some(d=>VOCAB[d][3]===VOCAB[j][3]))ds.push(j);if(ds.length===2)break}
+  const ch=shuffle([i,...ds]);return {i,choices:ch.map(j=>VOCAB[j][3]),answer:ch.indexOf(i)}});
+ qDone={};qRight=0;
+ $("vquiz").innerHTML=QUIZ.map((q,k)=>`<div class="qq"><div class="qp">${k+1}. What does <b lang="vi">${VOCAB[q.i][1]}</b> mean? <button class="alt sm" aria-label="Listen" onclick="play(${q.i})">▶</button></div><div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}</button>`).join("")}</div><div class="res" id="qr${k}"></div></div>`).join("")
+  +`<div class="score" id="qscore">Score: 0 / ${QUIZ.length}</div><div class="muted" id="qbest"></div><button class="alt sm" id="qnew" onclick="makeQuiz()">New quiz</button>`;showBest()}
+function showBest(){const b=(store("vl-quiz")||{})["ref-"+PAGE];if(b!=null)$("qbest").textContent=`Best saved score: ${b} / 10`}
+function answer(k,j,b){if(qDone[k])return;qDone[k]=1;const q=QUIZ[k],ok=j===q.answer;b.classList.add(ok?"right":"wrong");if(!ok)b.parentNode.children[q.answer].classList.add("right");if(ok)qRight++;
+ const e=VOCAB[q.i];$("qr"+k).innerHTML=ok?`<span class="ok">Correct! ✓</span> <span class="ro">${e[2]}</span>`:`<span class="bad">Not quite. Answer: <b>${e[3]}</b></span>`;play(q.i);
+ const n=Object.keys(qDone).length;$("qscore").textContent=`Score: ${qRight} / ${QUIZ.length}`+(n===QUIZ.length?(qRight===QUIZ.length?" 🎉 Perfect!":" · finished"):"");
+ if(n===QUIZ.length){const s=store("vl-quiz")||{};s["ref-"+PAGE]=Math.max(s["ref-"+PAGE]||0,qRight);store("vl-quiz",s);showBest()}}
+document.title=TITLE;
+$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>
+<div class="card ctl"><input id="vsearch" class="typ" type="search" lang="vi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search: cam on, coffee…" oninput="filter()" aria-label="Search">
+<button class="alt sm" id="vsort" onclick="toggleSort()">Sort: by topic</button><button class="alt sm" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'Show guide':'Hide guide'">Hide guide</button>
+<div class="muted" id="vcount"></div></div><a class="sm" href="#quiz">Jump to quiz ↓</a>
+<div id="vlist"></div><p id="vnone" class="hidden">No matches. Try fewer letters, or the English word.</p>
+<h2 class="sh" id="quiz">Flashcard quiz</h2><p class="shd">10 random words from this page: pick the meaning. Your best score is saved on this device.</p><div class="card" id="vquiz"></div>`;
+render();makeQuiz();
+</script>
+<script src="../nav.js"></script>
+</body></html>
