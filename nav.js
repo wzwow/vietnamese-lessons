@@ -24,6 +24,7 @@ const NAV = [
   { title: "Lesson 18: Days & dates", href: "lessons/lesson-18.html" },
   { title: "Friday review: paying, time, days & dates (lessons 16–18)", href: "lessons/review-week-4.html" },
   { title: "Lesson 19: Likes & wants", href: "lessons/lesson-19.html" },
+  { title: "Lesson 20: Review (Everyday life)", href: "lessons/lesson-20.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
