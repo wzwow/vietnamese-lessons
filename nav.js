@@ -26,6 +26,7 @@ const NAV = [
   { title: "Lesson 19: Likes & wants", href: "lessons/lesson-19.html" },
   { title: "Lesson 20: Review (Everyday life)", href: "lessons/lesson-20.html" },
   { title: "Lesson 21: Asking directions", href: "lessons/lesson-21.html" },
+  { title: "Lesson 22: Booking & riding a Grab", href: "lessons/lesson-22.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
