@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
 h1{font-size:26px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}h2.sh{font-size:20px;margin:30px 0 4px}p.shd{color:#666;margin:0 0 12px;font-size:14px}
 .card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
 .jp{font-size:30px;font-weight:600}.ro{color:#b5452b;font-style:italic;margin:4px 0}.en{font-size:17px;margin-bottom:12px}
@@ -19,7 +19,7 @@ button.alt{background:#e9e4da;color:#222}button.sm{padding:6px 12px;font-size:14
 @media(max-width:480px){.pips .pl{display:none}.pips i{font-size:13px}}
 /* warm-up */
 .wu{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.wu:last-child{border-bottom:0}
-.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}
+.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}.wu .a .ex b{font-size:18px}.wu .q .en2{display:block}
 .rate button{background:#f1ede4;color:#222;padding:6px 10px;font-size:18px}.rate button.sel{background:#e0c9a6;outline:2px solid #b5452b}
 /* grammar */
 .pat{background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:600;text-align:center;margin-bottom:12px}
@@ -41,46 +41,62 @@ body.noro .dl .ro{display:none}body.noen .dl .den{display:none}
 .vocab h2{font-size:17px;margin:0 0 10px}.vi{background:#f1ede4;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
 .vi:active{background:#e0c9a6}.vi b{font-size:19px}.vi .r{color:#b5452b;font-style:italic;font-size:13px}.vi small{display:block;color:#666;font-size:13px}
 @media(min-width:1200px){body{padding-right:260px!important;max-width:1280px!important}.vocab{position:fixed;top:24px;right:20px;width:220px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;margin:0}}
+/* Chinese first, English second (smaller, muted) */
+.zh{font-size:19px;color:#222;margin:2px 0}.en2{font-size:14px;color:#888}.card>.en2{margin-bottom:12px}
+h1 .h1e{display:block;font-size:15px;font-weight:400;color:#888;margin-top:2px}p.sub .en2{display:block;margin-top:2px}h2.sh .se{font-size:14px;font-weight:400;color:#888;margin-left:6px}p.shd .en2{font-size:13px}
+.part .pz{display:block;font-size:14px;color:#222}.part small{display:block;color:#888;font-size:12px}
+.han{display:inline-block;font-style:normal;font-weight:400;font-size:12px;line-height:1.4;color:#8a5a2b;background:#fff;border:1px solid #e0c9a6;border-radius:6px;padding:0 5px;margin:2px 0 0 4px;vertical-align:middle;white-space:nowrap}
+.note .ne,.mis .ne,.pat .ne{display:block;color:#888;font-size:13px;margin-top:4px}.pat .ne{color:#bbb;font-size:14px;font-weight:400}.gx .ne{display:block;color:#888;font-size:14px;margin-top:6px}
+.ex .zh,.dl .dzh{font-size:16px;margin:0}.dl .dzh{color:#222}.qq .qp .en2{display:block;font-size:13px}.ch button small{display:block;font-size:12px;opacity:.75}
+.vi .pz{display:block;color:#222;font-size:14px}.legend{font-size:13px;color:#888;margin:-4px 0 12px}
+body.noen .dl .dzh{display:none}
 .fin{text-align:center}.fin a{color:#b5452b;font-weight:600}
 </style></head><body>
 <div id="page"></div>
 <aside class="card vocab" id="vocab"></aside>
+<script src="../hanzi.js"></script>
 <script>
 /*DATA*/
+// Data for this lesson. Chinese first: every item has zh (简体 meaning, shown first) and en (English, shown smaller). See README and docs/chinese-conventions.md.
 const LESSON = "lesson-2";
+const TITLE_ZH = "第 2 课：元音";
 const TITLE = "Lesson 2: Vowels";
+const SUB_ZH = "越南语有 12 个元音。今天学英语里没有的四个：ă、â、ơ、ư。";
 const SUB = "Vietnamese has 12 vowels. Today: the four that English doesn't have — ă, â, ơ, ư.";
-const META = {stage:1, week:1, lesson:2, total:60, review:false, prev:"lesson-1.html", prevTitle:"Lesson 1: The 6 tones", next:"lesson-3.html", nextTitle:"Lesson 3: Consonants"};
+const META = {stage:1, week:1, lesson:2, total:60, review:false, prev:"lesson-1.html", prevTitle:"Lesson 1: The 6 tones", prevTitleZh:"第 1 课：六个声调和基本问候", next:"lesson-3.html", nextTitle:"Lesson 3: Consonants", nextTitleZh:"第 3 课：辅音"};
 const WARM = [
-  {ref:"lesson-1:p1", jp:"Xin chào", ro:"sin chow", en:"Hello."},
-  {ref:"lesson-1:p2", jp:"Cảm ơn", ro:"gahm uhn", en:"Thank you."},
-  {ref:"lesson-1:p3", jp:"Không sao", ro:"khohm sow", en:"No problem."},
+  {ref:"lesson-1:p1", jp:"Xin chào", ro:"sin chow", zh:"你好。", en:"Hello."},
+  {ref:"lesson-1:p2", jp:"Cảm ơn", ro:"gahm uhn", zh:"谢谢。", en:"Thank you."},
+  {ref:"lesson-1:p3", jp:"Không sao", ro:"khohm sow", zh:"没关系。", en:"No problem."},
 ];
 const P = [
-  {jp:"ăn", ro:"ă — a short, clipped “a”, like the u in “cut”", en:"to eat", parts:[["ă","short a","the vowel"],["ăn","an (short)","eat"]], note:"ă is always short and clipped. Example: “Tôi ăn phở.” I eat phở."},
-  {jp:"sâm", ro:"â — short “uh”, like a in “about”", en:"ginseng", parts:[["â","uh (short)","the vowel"],["sâm","sum","ginseng"]], note:"Example: “Trà sâm ngon.” Ginseng tea is tasty."},
-  {jp:"cảm ơn", ro:"ơ — long “uh”, like “er” without the r", en:"thank you", parts:[["ơ","uh (long)","the vowel"],["ơn","uhn","favour"]], note:"ơ is the long version of â. Example: “Cảm ơn chị!” Thank you (to an older woman)!"},
-  {jp:"thư", ro:"ư — say “oo”, then smile", en:"letter / email", parts:[["ư","oo + smile","the vowel"],["thư","t'uh","letter"]], note:"Tip: say “oo”, keep your tongue there, and spread your lips into a smile. Example: “Tôi gửi thư.” I send a letter/email."},
+  {jp:"ăn", ro:"ă — a short, clipped “a”, like the u in “cut”", zh:"吃", en:"to eat", parts:[["ă","short a","元音 ă","the vowel"],["ăn","an (short)","吃","eat"]], noteZh:"ă 总是短而急促。例句：“Tôi ăn phở.” 我吃河粉。", note:"ă is always short and clipped. Example: “Tôi ăn phở.” I eat phở."},
+  {jp:"sâm", ro:"â — short “uh”, like a in “about”", zh:"人参", en:"ginseng", parts:[["â","uh (short)","元音 â","the vowel"],["sâm","sum","人参","ginseng"]], noteZh:"例句：“Trà sâm ngon.” 人参茶很好喝。", note:"Example: “Trà sâm ngon.” Ginseng tea is tasty."},
+  {jp:"cảm ơn", ro:"ơ — long “uh”, like “er” without the r", zh:"谢谢", en:"thank you", parts:[["ơ","uh (long)","元音 ơ","the vowel"],["ơn","uhn","恩（恩情）","favour"]], noteZh:"ơ 是 â 的长音版本，听起来接近普通话“饿”的 e。例句：“Cảm ơn chị!” 谢谢！（对年长女性）", note:"ơ is the long version of â. Example: “Cảm ơn chị!” Thank you (to an older woman)!"},
+  {jp:"thư", ro:"ư — say “oo”, then smile", zh:"信 / 邮件", en:"letter / email", parts:[["ư","oo + smile","元音 ư","the vowel"],["thư","t'uh","信","letter"]], noteZh:"小技巧：先发“乌”（oo），舌头保持不动，嘴唇向两边展开像在微笑。例句：“Tôi gửi thư.” 我寄信 / 发邮件。", note:"Tip: say “oo”, keep your tongue there, and spread your lips into a smile. Example: “Tôi gửi thư.” I send a letter/email."},
 ];
-const V = [["a","ah","as in father"],["ă","short a","ăn — eat"],["â","short uh","sâm — ginseng"],["e","eh (open)","as in bed"],["ê","ay","as in say"],["i","ee","as in see"],["y","ee","same as i"],["o","aw","as in law"],["ô","oh","as in go"],["ơ","long uh","ơn — favour"],["u","oo","as in food"],["ư","oo + smile","thư — letter"]];
-const G = {pattern:"Tôi + verb + thing", explain:"Vietnamese verbs never change. <b>Tôi</b> (I) + verb + object. Use these sentences to practise the new vowels.",
-  examples:[["Tôi ăn phở.","toy an fuh","I eat phở."],["Trà sâm ngon.","chah sum ngawn","Ginseng tea is tasty."],["Cảm ơn chị!","gahm uhn chee","Thank you (older woman)!"],["Tôi gửi thư.","toy guh-ee t'uh","I send a letter/email."]],
-  mistake:"Don't turn ư into “oo” (u) — thư with u becomes “thu” (autumn). Smile!"};
+const V = [["a","ah","像 father 里的 a（类似“啊”）","as in father"],["ă","short a","ăn：吃","ăn — eat"],["â","short uh","sâm：人参","sâm — ginseng"],["e","eh (open)","像 bed 里的 e（开口的“诶”）","as in bed"],["ê","ay","像 say 里的 ay（类似“诶”）","as in say"],["i","ee","像 see 里的 ee（类似“衣”）","as in see"],["y","ee","和 i 发音相同","same as i"],["o","aw","像 law 里的 aw（开口的“哦”）","as in law"],["ô","oh","像 go 里的 o（圆唇的“喔”）","as in go"],["ơ","long uh","ơn：恩","ơn — favour"],["u","oo","像 food 里的 oo（类似“乌”）","as in food"],["ư","oo + smile","thư：信","thư — letter"]];
+const G = {patternZh:"Tôi + 动词 + 宾语", pattern:"Tôi + verb + thing", explainZh:"越南语的动词从不变形（和汉语一样）。<b>Tôi</b>（我）+ 动词 + 宾语。用这些句子练习新元音。", explain:"Vietnamese verbs never change. <b>Tôi</b> (I) + verb + object. Use these sentences to practise the new vowels.", examples:[["Tôi ăn phở.","toy an fuh","我吃河粉。","I eat phở."],["Trà sâm ngon.","chah sum ngawn","人参茶很好喝。","Ginseng tea is tasty."],["Cảm ơn chị!","gahm uhn chee","谢谢！（对年长女性）","Thank you (older woman)!"],["Tôi gửi thư.","toy guh-ee t'uh","我寄信 / 发邮件。","I send a letter/email."]], mistakeZh:"别把 ư 读成“乌”（u）：thư 读成 u 就变成了 “thu”（秋天）。记得微笑！", mistake:"Don't turn ư into “oo” (u) — thư with u becomes “thu” (autumn). Smile!"};
+const DTITLE_ZH = "和同事吃午饭，同事给你倒人参茶。";
 const DTITLE = "Lunch with a colleague, who pours you some ginseng tea.";
-const D = [["Lan","Bạn ăn gì?","bahn an zee","What are you eating?"],["you","Tôi ăn phở.","toy an fuh","I'm eating phở."],["Lan","Trà sâm ngon.","chah sum ngawn","The ginseng tea is good."],["you","Cảm ơn chị!","gahm uhn chee","Thank you!"]];
+const D = [["Lan","Bạn ăn gì?","bahn an zee","你在吃什么？","What are you eating?"],["you","Tôi ăn phở.","toy an fuh","我在吃河粉。","I'm eating phở."],["Lan","Trà sâm ngon.","chah sum ngawn","这人参茶很好喝。","The ginseng tea is good."],["you","Cảm ơn chị!","gahm uhn chee","谢谢！","Thank you!"]];
 const Q = [
-  {type:"choose", prompt:"How do you make the ư sound?", choices:["Say “ah”, then open wide","Say “oo”, then smile","Say “ee”, then round your lips"], answer:1, say:"ư"},
-  {type:"listen", prompt:"Listen. Which word is it?", say:"thư", choices:["thu (autumn)","thư (letter)","thơ (poem)"], answer:1},
-  {type:"choose", prompt:"Which vowel is in “ăn” (eat)?", choices:["â","ă","a"], answer:1, say:"ăn"},
-  {type:"listen", prompt:"Listen. What does it mean?", say:"Trà sâm ngon.", choices:["I eat phở.","Ginseng tea is tasty.","I send a letter."], answer:1},
-  {type:"order", prompt:"Put the words in order: “I eat phở.”", tiles:["Tôi","ăn","phở."], answer:"Tôi ăn phở.", say:"Tôi ăn phở."},
+  {type:"choose", promptZh:"ư 怎么发音？", prompt:"How do you make the ư sound?", choices:["先发“啊”，再张大嘴","先发“乌”，再微笑","先发“衣”，再把嘴唇撮圆"], choicesEn:["Say “ah”, then open wide","Say “oo”, then smile","Say “ee”, then round your lips"], answer:1, say:"ư"},
+  {type:"listen", promptZh:"听一听，是哪个词？", prompt:"Listen. Which word is it?", say:"thư", choices:["thu（秋天）","thư（信）","thơ（诗）"], choicesEn:["thu (autumn)","thư (letter)","thơ (poem)"], answer:1},
+  {type:"choose", promptZh:"“ăn”（吃）里是哪个元音？", prompt:"Which vowel is in “ăn” (eat)?", choices:["â","ă","a"], answer:1, say:"ăn"},
+  {type:"listen", promptZh:"听一听，是什么意思？", prompt:"Listen. What does it mean?", say:"Trà sâm ngon.", choices:["我吃河粉。","人参茶很好喝。","我寄信。"], choicesEn:["I eat phở.","Ginseng tea is tasty.","I send a letter."], answer:1},
+  {type:"order", promptZh:"把词排成正确的顺序：“我吃河粉。”", prompt:"Put the words in order: “I eat phở.”", tiles:["Tôi","ăn","phở."], answer:"Tôi ăn phở.", say:"Tôi ăn phở."},
 ];
-const S = [{prompt:"Say “I eat phở.”", jp:"Tôi ăn phở.", ro:"toy an fuh"},{prompt:"Say “I send a letter.”", jp:"Tôi gửi thư.", ro:"toy guh-ee t'uh"},{prompt:"Thank an older woman.", jp:"Cảm ơn chị!", ro:"gahm uhn chee"}];
+const S = [{promptZh:"说“我吃河粉。”", prompt:"Say “I eat phở.”", jp:"Tôi ăn phở.", ro:"toy an fuh"},{promptZh:"说“我寄信。”", prompt:"Say “I send a letter.”", jp:"Tôi gửi thư.", ro:"toy guh-ee t'uh"},{promptZh:"向一位年长女性道谢。", prompt:"Thank an older woman.", jp:"Cảm ơn chị!", ro:"gahm uhn chee"}];
 /*END DATA*/
 // ---------- engine (shared by every lesson; edit data above, not below) ----------
+// Chinese (zh) is shown first; English (en) underneath, smaller. 汉字 hints come from ../hanzi.js (han()).
 const $=id=>document.getElementById(id);
 const A=f=>f.includes(":")?`audio/${f.split(":")[0]}/${f.split(":")[1]}.mp3`:`audio/${LESSON}/${f}.mp3`;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const H=(vi,en)=>{const h=typeof han==="function"?han(vi,en):"";return h?`<span class="han" title="汉越词 Sino-Vietnamese">${h}</span>`:""};
+const E=en=>en?`<span class="en2">${en}</span>`:"";
+const WHO={you:"你",Staff:"店员",Seller:"店主",Driver:"司机",Waiter:"服务员",Receptionist:"前台",Pharmacist:"药剂师",Doctor:"医生","Passer-by":"路人"};
 let cur,seq=0;
 function stopAll(){seq++;if(cur){cur.pause();cur=null}speechSynthesis.cancel();document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"))}
 function viVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>/hoai ?my|female|woman|linh|an\b/i.test(v.name))||vs[0]||null}
@@ -91,70 +107,73 @@ function play(f,t,r=.9,done,keep){if(!keep)stopAll();if(cur){cur.pause()}speechS
 const norm=s=>String(s).normalize("NFC").toLowerCase().replace(/\s+([?!.,…:;])/g,"$1").replace(/[?!.,…:;"'“”‘’()]/g," ").replace(/\s+/g," ").trim();
 function score(heard,target){const t=norm(target).split(/\s+/).filter(Boolean),h=norm(heard).split(/\s+/);let m=0;for(const w of t)if(h.includes(w))m++;return t.length?Math.round(100*m/t.length):0}
 function mic(target,el,after){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){el.textContent="Speech recognition isn't supported in this browser. Try Chrome.";return}
- stopAll();const r=new R();r.lang="vi-VN";el.textContent="Listening...";
+ if(!R){el.textContent="此浏览器不支持语音识别，请用 Chrome。Speech recognition isn't supported in this browser. Try Chrome.";return}
+ stopAll();const r=new R();r.lang="vi-VN";el.textContent="正在听… Listening...";
  r.onresult=e=>{const h=e.results[0][0].transcript,s=score(h,target);
-  el.innerHTML=`I heard: <b>${h}</b><br>`+(s>=70?`<span class="ok">Nice, that's about ${s}% of it. 🎉</span>`:`<span class="bad">Close, about ${s}%. Try the slow version and go again.</span>`);if(after)after(s)};
- r.onerror=e=>{el.textContent="Mic error: "+e.error};r.start()}
+  el.innerHTML=`我听到 I heard: <b lang="vi">${h}</b><br>`+(s>=70?`<span class="ok">很好，大约对了 ${s}%。Nice, that's about ${s}% of it. 🎉</span>`:`<span class="bad">差一点，大约 ${s}%。先听慢速版再试一次。Close, about ${s}%. Try the slow version and go again.</span>`);if(after)after(s)};
+ r.onerror=e=>{el.textContent="麦克风错误 Mic error: "+e.error};r.start()}
 const sayOf=(o)=>o.say||o.jp;
+const sh=(zh,en)=>`<h2 class="sh">${zh}<span class="se">${en}</span></h2>`;
+const shd=(zh,en)=>`<p class="shd">${zh}<br>${E(en)}</p>`;
 // ---------- sections ----------
 function progress(){const done=store("vl-done")||[],pct=Math.round(100*META.lesson/META.total);
- const label=META.review?`Phase ${META.stage} review · Lesson ${META.lesson} of ${META.total}`:`Phase ${META.stage} · Lesson ${META.lesson} of ${META.total}`;
- return `<div class="card"><div class="pips">${[1,2,3,4,5,6].map(i=>`<i class="${i<META.stage?"done":i===META.stage?"on":""}"><span class="pl">Phase </span>${i}</i>`).join("")}</div>
- <b>${label}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" id="donec">${done.length} lesson${done.length===1?"":"s"} marked complete${done.includes(LESSON)?" · this one is done ✅":""}</div></div>`}
-function warm(){if(!WARM.length)return META.review?"":`<h2 class="sh">① Warm-up review</h2><div class="card muted">First lesson: nothing to review yet. From the next lesson, earlier phrases come back here.</div>`;const rates=store("vl-rate")||{};
- return `<h2 class="sh">① Warm-up review</h2><p class="shd">Read the English and try to say it in Vietnamese, then tap <b>Show</b> to check and hear it. Rate how well you knew it.</p><div class="card">${WARM.map((w,k)=>`<div class="wu" id="wu${k}"><div><div class="q">${w.en}</div><div class="a"><b>${w.jp}</b><div class="ro">${w.ro}</div></div></div>
- <div><button class="alt sm" onclick="wuShow(${k})">Show</button><span class="rate">${["😊","😐","😕"].map(e=>`<button class="${rates[w.ref||LESSON+":r"+k]===e?"sel":""}" onclick="wuRate(${k},'${e}',this)">${e}</button>`).join("")}</span></div></div>`).join("")}</div>`}
+ const label=META.review?`第 ${META.stage} 阶段复习 · 第 ${META.lesson} 课 / 共 ${META.total} 课 <span class="en2">Phase ${META.stage} review · Lesson ${META.lesson} of ${META.total}</span>`:`第 ${META.stage} 阶段 · 第 ${META.lesson} 课 / 共 ${META.total} 课 <span class="en2">Phase ${META.stage} · Lesson ${META.lesson} of ${META.total}</span>`;
+ return `<div class="card"><div class="pips">${[1,2,3,4,5,6].map(i=>`<i class="${i<META.stage?"done":i===META.stage?"on":""}"><span class="pl">阶段 </span>${i}</i>`).join("")}</div>
+ <b>${label}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" id="donec">${doneText(done)}</div></div>`}
+function doneText(d){return `已完成 ${d.length} 课 · ${d.length} lesson${d.length===1?"":"s"} marked complete${d.includes(LESSON)?" · 本课已完成 this one is done ✅":""}`}
+function warm(){if(!WARM.length)return META.review?"":sh("① 热身复习","Warm-up review")+`<div class="card muted">第一课，还没有要复习的内容。从下一课开始，之前的句子会在这里出现。<br>${E("First lesson: nothing to review yet. From the next lesson, earlier phrases come back here.")}</div>`;const rates=store("vl-rate")||{};
+ return sh("① 热身复习","Warm-up review")+shd("看中文，试着用越南语说出来，然后点 <b>显示</b> 核对并听发音。给自己的熟练程度打分。","Read the meaning and try to say it in Vietnamese, then tap Show to check and hear it. Rate how well you knew it.")+`<div class="card">${WARM.map((w,k)=>`<div class="wu" id="wu${k}"><div><div class="q">${w.zh}${E(w.en)}</div><div class="a"><b lang="vi">${w.jp}</b><div class="ro">${w.ro}</div>${w.ex?`<div class="ex" onclick="play('${w.ex[4]||"x"+k}',WARM[${k}].ex[0])"><b lang="vi">${w.ex[0]}</b> 🔊<div class="ro">${w.ex[1]}</div><div class="zh">${w.ex[2]}</div>${E(w.ex[3])}</div>`:""}</div></div>
+ <div><button class="alt sm" onclick="wuShow(${k})">显示 Show</button><span class="rate">${["😊","😐","😕"].map(e=>`<button class="${rates[w.ref||LESSON+":r"+k]===e?"sel":""}" onclick="wuRate(${k},'${e}',this)">${e}</button>`).join("")}</span></div></div>`).join("")}</div>`}
 function wuShow(k){const w=WARM[k];$("wu"+k).classList.add("open");play(w.ref||"r"+k,sayOf(w))}
 function wuRate(k,e,b){const r=store("vl-rate")||{};r[WARM[k].ref||LESSON+":r"+k]=e;store("vl-rate",r);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))}
-function phrases(){if(!P.length)return"";return `<h2 class="sh">② New phrases</h2><p class="shd">Tap a word to hear it. Press ▶ to hear the whole phrase, 🐢 for slow, then 🎤 and say it back.</p>`+P.map((p,i)=>`<div class="card"><div class="jp">${i+1}. ${p.jp}</div><div class="ro">${p.ro}</div><div class="en">${p.en}</div>
-<div class="parts">${p.parts.map((x,j)=>`<div class="part" onclick="play('p${i}_w${j}',P[${i}].parts[${j}][3]||P[${i}].parts[${j}][0])"><b>${x[0]}</b>${x[1]}<br><small>${x[2]}</small></div>`).join("")}</div>
-<div class="note">${p.note}</div>
-<button onclick="play('p${i}',sayOf(P[${i}]),.9)">▶ Play</button><button class="alt" onclick="play('p${i}_slow',sayOf(P[${i}]),.5)">🐢 Slow</button><button class="alt" onclick="mic(P[${i}].jp,$('r${i}'))">🎤 Say it back</button>
+function phrases(){if(!P.length)return"";return sh("② 新句子","New phrases")+shd("点一个词听发音。按 ▶ 听整句，🐢 听慢速，再按 🎤 跟着说。","Tap a word to hear it. Press ▶ for the whole phrase, 🐢 for slow, then 🎤 and say it back.")+`<p class="legend">带框的汉字是汉越词的来源，例如 <span class="han">电话</span> = điện thoại。<span>Boxed characters show the Chinese source of Sino-Vietnamese words.</span></p>`+P.map((p,i)=>`<div class="card"><div class="jp" lang="vi">${i+1}. ${p.jp}</div><div class="ro">${p.ro}</div><div class="zh">${p.zh}</div>${E(p.en)}
+<div class="parts">${p.parts.map((x,j)=>`<div class="part" onclick="play('p${i}_w${j}',P[${i}].parts[${j}][4]||P[${i}].parts[${j}][0])"><b lang="vi">${x[0]}</b>${x[1]}<span class="pz">${x[2]}${H(x[0],x[3])}</span><small>${x[3]}</small></div>`).join("")}</div>
+<div class="note">${p.noteZh}${p.note?`<span class="ne">${p.note}</span>`:""}</div>
+<button onclick="play('p${i}',sayOf(P[${i}]),.9)">▶ 播放 Play</button><button class="alt" onclick="play('p${i}_slow',sayOf(P[${i}]),.5)">🐢 慢速 Slow</button><button class="alt" onclick="mic(P[${i}].jp,$('r${i}'))">🎤 跟读 Say it back</button>
 <div class="res" id="r${i}"></div></div>`).join("")}
-function grammar(){if(!G)return"";return `<h2 class="sh">③ Grammar point</h2><div class="card"><div class="pat">${G.pattern}</div><p>${G.explain}</p>
-${G.examples.map((x,k)=>`<div class="ex" onclick="play('g${k}',G.examples[${k}][3]||G.examples[${k}][0])"><b>${x[0]}</b> 🔊<div class="ro">${x[1]}</div><div>${x[2]}</div></div>`).join("")}
-${G.mistake?`<div class="mis">⚠️ <b>Common mistake:</b> ${G.mistake}</div>`:""}</div>`}
+function grammar(){if(!G)return"";return (META.review?sh("② 发音和语法回顾","Sound &amp; grammar recap"):sh("③ 语法点","Grammar point"))+`<div class="card"><div class="pat">${G.patternZh||G.pattern}${G.patternZh&&G.patternZh!==G.pattern?`<span class="ne">${G.pattern}</span>`:""}</div><div class="gx"><p>${G.explainZh}</p>${G.explain?`<span class="ne">${G.explain}</span>`:""}</div>
+${G.examples.map((x,k)=>`<div class="ex" onclick="play('g${k}',G.examples[${k}][4]||G.examples[${k}][0])"><b lang="vi">${x[0]}</b> 🔊<div class="ro">${x[1]}</div><div class="zh">${x[2]}</div>${E(x[3])}</div>`).join("")}
+${G.mistakeZh?`<div class="mis">⚠️ <b>常见错误：</b>${G.mistakeZh}${G.mistake?`<span class="ne">Common mistake: ${G.mistake}</span>`:""}</div>`:""}</div>`}
 let youMode=false;
-function dialogue(){if(!D.length)return"";return `<h2 class="sh">④ Mini dialogue</h2><p class="shd">${DTITLE||""}</p><div class="card">
-<button onclick="playAll()">▶ Play all</button><button class="alt" onclick="stopAll()">■ Stop</button><button class="alt" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'Show guide':'Hide guide'">Hide guide</button><button class="alt" id="ben" onclick="document.body.classList.toggle('noen');this.textContent=document.body.classList.contains('noen')?'Show English':'Hide English'">Hide English</button><button class="alt" id="bym" onclick="toggleYou()">🎤 You speak mode</button>
-<div style="margin-top:10px">${D.map((d,k)=>`<div class="dl ${d[0]==="you"?"you":""}" id="dl${k}"><div class="who">${d[0]==="you"?"You":d[0]}</div><div class="tx">
-<div class="show"><b>${d[1]}</b><div class="ro">${d[2]}</div></div>${d[0]==="you"?`<div class="yp hid">Your line: say it with 🎤 <button class="alt sm" onclick="mic(D[${k}][1],$('dr${k}'))">🎤</button> <button class="alt sm" onclick="revealLine(${k})">Show</button></div>`:""}
-<div class="den">${d[3]}</div><div class="res" id="dr${k}"></div></div><button class="alt sm" onclick="playLine(${k})">▶</button></div>`).join("")}</div></div>`}
-function playLine(k,done,keep){const d=D[k];$("dl"+k).classList.add("playing");play("d"+k,d[4]||d[1],.9,()=>{$("dl"+k).classList.remove("playing");done&&done()},keep)}
+function dialogue(){if(!D.length)return"";return sh("④ 小对话","Mini dialogue")+`<p class="shd">${DTITLE_ZH||""}<br>${E(DTITLE)}</p><div class="card">
+<button onclick="playAll()">▶ 全部播放 Play all</button><button class="alt" onclick="stopAll()">■ 停止 Stop</button><button class="alt" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'显示发音 Show guide':'隐藏发音 Hide guide'">隐藏发音 Hide guide</button><button class="alt" id="ben" onclick="document.body.classList.toggle('noen');this.textContent=document.body.classList.contains('noen')?'显示翻译 Show translation':'隐藏翻译 Hide translation'">隐藏翻译 Hide translation</button><button class="alt" id="bym" onclick="toggleYou()">🎤 你来说 You speak mode</button>
+<div style="margin-top:10px">${D.map((d,k)=>`<div class="dl ${d[0]==="you"?"you":""}" id="dl${k}"><div class="who">${WHO[d[0]]||d[0]}</div><div class="tx">
+<div class="show"><b lang="vi">${d[1]}</b><div class="ro">${d[2]}</div></div>${d[0]==="you"?`<div class="yp hid">轮到你：用 🎤 说出来 <button class="alt sm" onclick="mic(D[${k}][1],$('dr${k}'))">🎤</button> <button class="alt sm" onclick="revealLine(${k})">显示 Show</button></div>`:""}
+<div class="dzh">${d[3]}</div><div class="den">${d[4]}</div><div class="res" id="dr${k}"></div></div><button class="alt sm" onclick="playLine(${k})">▶</button></div>`).join("")}</div></div>`}
+function playLine(k,done,keep){const d=D[k];$("dl"+k).classList.add("playing");play("d"+k,d[5]||d[1],.9,()=>{$("dl"+k).classList.remove("playing");done&&done()},keep)}
 function playAll(){stopAll();const my=seq;const step=k=>{if(k>=D.length||my!==seq)return;
  if(youMode&&D[k][0]==="you"){$("dl"+k).classList.add("playing");setTimeout(()=>{if(my===seq){$("dl"+k).classList.remove("playing");step(k+1)}},3500);return}
  playLine(k,()=>setTimeout(()=>{if(my===seq)step(k+1)},400),true)};step(0)}
-function toggleYou(){youMode=!youMode;$("bym").textContent=youMode?"Show all lines":"🎤 You speak mode";
+function toggleYou(){youMode=!youMode;$("bym").textContent=youMode?"显示全部 Show all lines":"🎤 你来说 You speak mode";
  D.forEach((d,k)=>{if(d[0]!=="you")return;const l=$("dl"+k);l.querySelector(".show").classList.toggle("hid",youMode);l.querySelector(".yp").classList.toggle("hid",!youMode)})}
 function revealLine(k){$("dl"+k).querySelector(".show").classList.remove("hid")}
 let qDone={},qRight=0;const shuffled={};
-function quiz(){if(!Q.length)return"";return `<h2 class="sh">${META.review?"②":"⑤"} Quick quiz</h2><p class="shd">Instant feedback. Your best score is saved on this device.</p><div class="card">${Q.map((q,k)=>{
+const chText=(q,j)=>q.choices[j]+(q.choicesEn?` (${q.choicesEn[j]})`:"");
+function quiz(){if(!Q.length)return"";return sh(`${META.review?(G?"③":"②"):"⑤"} 小测验`,"Quick quiz")+shd("即时反馈。最佳成绩会保存在这台设备上。","Instant feedback. Your best score is saved on this device.")+`<div class="card">${Q.map((q,k)=>{
  let body="";if(q.type==="order"){shuffled[k]=[...q.tiles].sort(()=>Math.random()-.5);
-  body=`<div class="ans" id="qa${k}"></div><div class="tiles" id="qt${k}">${shuffled[k].map((t,j)=>`<button onclick="tile(${k},${j},this)">${t}</button>`).join("")}</div><button class="sm" onclick="checkOrder(${k})">Check</button><button class="alt sm" onclick="resetOrder(${k})">Reset</button>`}
- else body=(q.type==="listen"?`<button class="sm" onclick="play('q${k}',Q[${k}].say)">▶ Listen</button><br>`:"")+`<div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}</button>`).join("")}</div>`;
- return `<div class="qq"><div class="qp">${k+1}. ${q.prompt}</div>${body}<div class="res" id="qr${k}"></div></div>`}).join("")}
- <div class="score" id="qscore">Score: 0 / ${Q.length}</div><div class="muted" id="qbest"></div></div>`}
-function qMark(k,ok){if(qDone[k])return;qDone[k]=1;if(ok)qRight++;$("qr"+k).innerHTML=ok?'<span class="ok">Correct! ✓</span>':`<span class="bad">Not quite. Answer: <b>${Q[k].type==="order"?Q[k].answer:Q[k].choices[Q[k].answer]}</b></span>`+(Q[k].explain?` · ${Q[k].explain}`:"");
- const n=Object.keys(qDone).length;$("qscore").textContent=`Score: ${qRight} / ${Q.length}`+(n===Q.length?(qRight===Q.length?" 🎉 Perfect!":" · finished"):"");
+  body=`<div class="ans" id="qa${k}" lang="vi"></div><div class="tiles" id="qt${k}">${shuffled[k].map((t,j)=>`<button lang="vi" onclick="tile(${k},${j},this)">${t}</button>`).join("")}</div><button class="sm" onclick="checkOrder(${k})">检查 Check</button><button class="alt sm" onclick="resetOrder(${k})">重来 Reset</button>`}
+ else body=(q.type==="listen"?`<button class="sm" onclick="play('q${k}',Q[${k}].say)">▶ 听 Listen</button><br>`:"")+`<div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}${q.choicesEn?`<small>${q.choicesEn[j]}</small>`:""}</button>`).join("")}</div>`;
+ return `<div class="qq"><div class="qp">${k+1}. ${q.promptZh}${E(q.prompt)}</div>${body}<div class="res" id="qr${k}"></div></div>`}).join("")}
+ <div class="score" id="qscore">得分 Score: 0 / ${Q.length}</div><div class="muted" id="qbest"></div></div>`}
+function qMark(k,ok){if(qDone[k])return;qDone[k]=1;if(ok)qRight++;$("qr"+k).innerHTML=ok?'<span class="ok">正确！Correct! ✓</span>':`<span class="bad">不太对。Not quite. 答案 Answer: <b>${Q[k].type==="order"?Q[k].answer:chText(Q[k],Q[k].answer)}</b></span>`+(Q[k].explainZh||Q[k].explain?` · ${Q[k].explainZh||""}${E(Q[k].explain)}`:"");
+ const n=Object.keys(qDone).length;$("qscore").textContent=`得分 Score: ${qRight} / ${Q.length}`+(n===Q.length?(qRight===Q.length?" 🎉 满分！Perfect!":" · 完成 finished"):"");
  if(n===Q.length){const b=store("vl-quiz")||{};b[LESSON]=Math.max(b[LESSON]||0,qRight);store("vl-quiz",b);showBest()}}
-function showBest(){const b=(store("vl-quiz")||{})[LESSON];if(b!=null&&$("qbest"))$("qbest").textContent=`Best saved score: ${b} / ${Q.length}`}
+function showBest(){const b=(store("vl-quiz")||{})[LESSON];if(b!=null&&$("qbest"))$("qbest").textContent=`最佳成绩 Best saved score: ${b} / ${Q.length}`}
 function answer(k,j,b){if(qDone[k])return;const ok=j===Q[k].answer;b.classList.add(ok?"right":"wrong");if(!ok)b.parentNode.children[Q[k].answer].classList.add("right");if(Q[k].say&&Q[k].type!=="listen")play("q"+k,Q[k].say);qMark(k,ok)}
 function tile(k,j,b){if(qDone[k])return;b.disabled=true;const a=$("qa"+k);a.textContent=(a.textContent?a.textContent+" ":"")+shuffled[k][j]}
 function resetOrder(k){if(qDone[k])return;$("qa"+k).textContent="";$("qt"+k).querySelectorAll("button").forEach(b=>b.disabled=false)}
 function checkOrder(k){if(qDone[k])return;const ok=norm($("qa"+k).textContent)===norm(Q[k].answer);qMark(k,ok);if(Q[k].say)play("q"+k,Q[k].say)}
-function speakback(){if(!S.length)return"";return `<h2 class="sh">⑥ Speak-back practice</h2><p class="shd">Read the English, answer out loud with 🎤, then reveal the target answer.</p><div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.prompt}</div>
-<button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 Answer</button><button class="alt sm" onclick="sbShow(${k})">Show answer</button>
-<div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
+function speakback(){if(!S.length)return"";return sh(`${META.review?(G?"④":"③"):"⑥"} 开口练习`,"Speak-back practice")+shd("看提示，用 🎤 大声用越南语回答，然后显示参考答案。","Read the prompt, answer out loud with 🎤, then reveal the target answer.")+`<div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.promptZh}${E(s.prompt)}</div>
+<button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 回答 Answer</button><button class="alt sm" onclick="sbShow(${k})">显示答案 Show answer</button>
+<div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px" lang="vi">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
 function sbShow(k){$("sa"+k).classList.remove("hid")}
-function finish(){const done=(store("vl-done")||[]).includes(LESSON);return `<div class="card fin"><button id="bdone" onclick="markDone()">${done?"✅ Lesson complete":"Mark lesson complete"}</button>
-<p>${META.prev?`<a href="${META.prev}">← ${META.prevTitle||"Previous lesson"}</a>`:""}${META.prev&&META.next?" &nbsp;·&nbsp; ":""}${META.next?`<a href="${META.next}">Next: ${META.nextTitle||"tomorrow's lesson"} →</a>`:"<span class='muted'>The next lesson is coming soon.</span>"}</p></div>`}
-function markDone(){const d=store("vl-done")||[];if(!d.includes(LESSON))d.push(LESSON);store("vl-done",d);$("bdone").textContent="✅ Lesson complete";
- $("donec").textContent=`${d.length} lesson${d.length===1?"":"s"} marked complete · this one is done ✅`}
+function finish(){const done=(store("vl-done")||[]).includes(LESSON);return `<div class="card fin"><button id="bdone" onclick="markDone()">${done?"✅ 已完成 Lesson complete":"标记为已完成 Mark lesson complete"}</button>
+<p>${META.prev?`<a href="${META.prev}">← ${META.prevTitleZh||META.prevTitle||"上一课 Previous lesson"}</a>`:""}${META.prev&&META.next?" &nbsp;·&nbsp; ":""}${META.next?`<a href="${META.next}">下一课 Next: ${META.nextTitleZh||META.nextTitle||"明天的课 tomorrow's lesson"} →</a>`:"<span class='muted'>下一课即将推出。The next lesson is coming soon.</span>"}</p></div>`}
+function markDone(){const d=store("vl-done")||[];if(!d.includes(LESSON))d.push(LESSON);store("vl-done",d);$("bdone").textContent="✅ 已完成 Lesson complete";$("donec").textContent=doneText(d)}
 function vocab(){if(!V.length){$("vocab").remove();return}
- $("vocab").innerHTML='<h2>Extra vocabulary</h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][3]||V[${k}][0])"><b>${v[0]}</b> <span class="r">${v[1]}</span><small>${v[2]}</small></div>`).join("")}
-document.title=TITLE;
-$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>`+progress()+warm()+(META.review?quiz():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
+ $("vocab").innerHTML='<h2>补充词汇 <span class="se" style="font-weight:400;color:#888;font-size:13px">Extra vocabulary</span></h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][4]||V[${k}][0])"><b lang="vi">${v[0]}</b> <span class="r">${v[1]}</span><span class="pz">${v[2]}${H(v[0],v[3])}</span><small>${v[3]}</small></div>`).join("")}
+document.title=TITLE_ZH+" · "+TITLE;
+$("page").innerHTML=`<h1>${TITLE_ZH}<span class="h1e">${TITLE}</span></h1><p class="sub">${SUB_ZH}${E(SUB)}</p>`+progress()+warm()+(META.review?grammar()+quiz()+speakback():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
 vocab();showBest();
 </script>
 <script src="../nav.js"></script>

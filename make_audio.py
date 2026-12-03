@@ -5,18 +5,19 @@ Usage: python3 make_audio.py lesson-N.html  [--voice vi-VN-HoaiMyNeural] [--slow
 Template lessons (lesson 4+, built from lessons/_template.html) keep all data between /*DATA*/ and /*END DATA*/;
 older lessons (1-3) only have `const P=[...]` and `const V=[...]`. Needs node. Writes to audio/<lesson-name>/:
   p{i}.mp3 (phrase, normal), p{i}_slow.mp3 (phrase, slow), p{i}_w{j}.mp3 (word part j),
-  v{k}.mp3 (extra vocabulary item k from the optional `const V=[[jp, romaji, en], ...]`).
+  v{k}.mp3 (extra vocabulary item k from `const V=[[vi, guide, zh, en, say?], ...]`).
   Template lessons also get:
   r{k}.mp3  warm-up item k (only when it has no `ref`; refs like "lesson-1:p1" reuse that lesson's mp3),
-  x{k}.mp3  warm-up item k's example sentence `ex` (only when ex[3] has no ref),
+  x{k}.mp3  warm-up item k's example sentence `ex` [vi, guide, zh, en, ref?] (only when ex[4] has no ref),
   g{k}.mp3  grammar example k (G.examples),  d{k}.mp3  dialogue line k (D),
   q{k}.mp3  quiz item k that has a `say` text (listen items and answer read-outs),  s{k}.mp3  speak-back target k (S).
-Any item's optional say-text (e.g. katakana for a Latin-letter name) is what gets spoken.
-i, j, k are 0-based indexes into P and P[i].parts.  Requires: pip install edge-tts gTTS  (edge-tts preferred; gTTS used if edge fails)
+Any item's optional say-text is what gets spoken. List items are Mandarin-first: [vi, guide, zh, en, say?]
+(parts, V, G.examples); dialogue lines are [speaker, vi, guide, zh, en, say?]; reference items [vi, guide, zh, en, say?].
+i, j, k are 0-based indexes into P and P[i].parts.  Requires: pip install edge-tts  (HoaiMy only; never use gTTS clips: if edge-tts
+fails, the script stops so you can wait and retry).
 """
 import argparse, asyncio, json, os, re, subprocess
 import edge_tts
-from gtts import gTTS
 
 def load_data(html):
     """Return dict with P, V, WARM, G, D, Q, S (missing ones empty)."""
@@ -31,20 +32,13 @@ def load_data(html):
 def load_phrases(html):
     s = open(html, encoding="utf-8").read()
     m = re.search(r"const P=(\[.*?\]);\s*\n", s, re.S)
-    v = re.search(r"const V=(\[.*?\]);\s*\n", s, re.S)  # optional extra vocabulary [[jp, romaji, en], ...]
+    v = re.search(r"const V=(\[.*?\]);\s*\n", s, re.S)  # optional extra vocabulary
     js = lambda src: json.loads(subprocess.check_output(["node", "-e", f"console.log(JSON.stringify({src}))"]))
     return js(m.group(1)), (js(v.group(1)) if v else [])
 
-EDGE_OK = True
 async def tts(text, path, voice, rate):
-    """Try Microsoft Edge neural TTS; if the service refuses (e.g. 403), fall back to Google TTS (gTTS)."""
-    global EDGE_OK
-    if EDGE_OK:
-        try:
-            await edge_tts.Communicate(text, voice, rate=rate).save(path); return "edge"
-        except Exception as e:
-            print("edge-tts failed, switching to gTTS:", str(e)[:80]); EDGE_OK = False
-    gTTS(text, lang="vi", slow=rate.startswith("-") and rate != "-10%").save(path); return "gtts"
+    """Microsoft Edge neural TTS (vi-VN-HoaiMyNeural). No gTTS fallback: if edge-tts fails, stop, wait and rerun."""
+    await edge_tts.Communicate(text, voice, rate=rate).save(path); return "edge"
 
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("html")
@@ -58,23 +52,23 @@ async def main():
         code = re.search(r"/\*DATA\*/(.*?)/\*END DATA\*/", src, re.S).group(1) + "\nconsole.log(JSON.stringify({SECTIONS,Q}))"
         R = json.loads(subprocess.check_output(["node", "-e", code]))
         for k, sec in enumerate(R["SECTIONS"]):
-            jobs += [(x[3] if len(x) > 3 and x[3] else x[0], f"s{k}_i{j}.mp3", "-10%") for j, x in enumerate(sec["items"])]
+            jobs += [(x[4] if len(x) > 4 and x[4] else x[0], f"s{k}_i{j}.mp3", "-10%") for j, x in enumerate(sec["items"])]
             jobs += [(x[0], f"s{k}_e{j}.mp3", "+0%") for j, x in enumerate(sec.get("examples", []))]
         jobs += [(q["say"], f"q{k}.mp3", "+0%") for k, q in enumerate(R["Q"]) if q.get("say")]
         D = {"P": [], "V": [], "WARM": [], "G": None, "D": [], "Q": [], "S": []}
     else:
         D = load_data(a.html)
     say = lambda arr, i: arr[i] if len(arr) > i and arr[i] else arr[0]   # list items: optional say-text at index i
-    jobs += [(say(w, 3), f"v{k}.mp3", "-10%") for k, w in enumerate(D["V"])]
+    jobs += [(say(w, 4), f"v{k}.mp3", "-10%") for k, w in enumerate(D["V"])]
     for i, p in enumerate(D["P"]):
         t = p.get("say") or p["jp"]
         jobs += [(t, f"p{i}.mp3", "+0%"), (t, f"p{i}_slow.mp3", a.slow)]
-        jobs += [(say(w, 3), f"p{i}_w{j}.mp3", "-10%") for j, w in enumerate(p["parts"])]
+        jobs += [(say(w, 4), f"p{i}_w{j}.mp3", "-10%") for j, w in enumerate(p["parts"])]
     jobs += [(w.get("say") or w["jp"], f"r{k}.mp3", "+0%") for k, w in enumerate(D["WARM"]) if not w.get("ref")]
-    jobs += [(w["ex"][0], f"x{k}.mp3", "+0%") for k, w in enumerate(D["WARM"]) if w.get("ex") and not (len(w["ex"]) > 3 and w["ex"][3])]
+    jobs += [(w["ex"][0], f"x{k}.mp3", "+0%") for k, w in enumerate(D["WARM"]) if w.get("ex") and not (len(w["ex"]) > 4 and w["ex"][4])]
     if D["G"]:
-        jobs += [(say(x, 3), f"g{k}.mp3", "+0%") for k, x in enumerate(D["G"]["examples"])]
-    jobs += [(say(x, 4) if len(x) > 4 else x[1], f"d{k}.mp3", "+0%") for k, x in enumerate(D["D"])]
+        jobs += [(say(x, 4), f"g{k}.mp3", "+0%") for k, x in enumerate(D["G"]["examples"])]
+    jobs += [(say(x, 5) if len(x) > 5 else x[1], f"d{k}.mp3", "+0%") for k, x in enumerate(D["D"])]
     jobs += [(q["say"], f"q{k}.mp3", "+0%") for k, q in enumerate(D["Q"]) if q.get("say")]
     jobs += [(x.get("say") or x["jp"], f"s{k}.mp3", "+0%") for k, x in enumerate(D["S"])]
     for text, fn, rate in jobs:

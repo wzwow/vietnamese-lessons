@@ -30,22 +30,67 @@ for (const f of [...pages, "README.md", "nav.js"]) {
 }
 
 
+// ---- Mandarin-first content: every item has a Chinese (简体) meaning, shown before the English ----
+const HANRE = /\p{Script=Han}/u, VOC_F = "reference/vocabulary.html";
+// common traditional-only characters: Chinese text must be simplified
+const TRAD = /[們這個說嗎學員話電錢書會時對點還為東車號樣門開關見覺過遠邊間聽讀寫買賣幾聲調詞語國謝氣歡風飯麵難題問從來後裡麼漢錯單貴愛記應該讓總體實現種長頭髮聞歲鐘鬆業務當價錄條藥醫園場館亞線網機]/u;
+const zhOk = (z, what) => { check(typeof z === "string" && HANRE.test(z), `${what}: missing Chinese (zh)`); if (typeof z === "string") check(!TRAD.test(z), `${what}: traditional character "${z.match(TRAD)?.[0]}" in "${z}" (use simplified)`) };
+const enOk = (e, what) => check(typeof e === "string" && e.trim().length > 0, `${what}: missing English (en)`);
+const HANJS = fs.readFileSync(path.join(ROOT, "hanzi.js"), "utf8");
+const { HAN, han } = new Function(HANJS + ";return {HAN, han}")();
+const hanUsed = new Set();
+const hanNote = (vi, en) => { const h = han(vi, en); if (h) for (const [k, v] of Object.entries(HAN)) if (v === h && k.split("@")[0] === String(vi).normalize("NFC").toLowerCase().replace(/[?!.,…]/g, "").replace(/\s+/g, " ").trim()) hanUsed.add(k) };
+for (const f of lessons) { const tag = `lessons/${f}`;
+  const D = new Function(fs.readFileSync(path.join(ROOT, "lessons", f), "utf8").match(/\/\*DATA\*\/([\s\S]*?)\/\*END DATA\*\//)[1] +
+    ";return {TITLE_ZH:typeof TITLE_ZH==='undefined'?undefined:TITLE_ZH, SUB_ZH:typeof SUB_ZH==='undefined'?undefined:SUB_ZH, DTITLE_ZH:typeof DTITLE_ZH==='undefined'?undefined:DTITLE_ZH, TITLE, SUB, META, WARM, P, V, G, D, Q, S}")();
+  zhOk(D.TITLE_ZH, `${tag} TITLE_ZH`); zhOk(D.SUB_ZH, `${tag} SUB_ZH`); if (D.D.length) zhOk(D.DTITLE_ZH, `${tag} DTITLE_ZH`);
+  if (D.META.prev) zhOk(D.META.prevTitleZh, `${tag} META.prevTitleZh`); if (D.META.next) zhOk(D.META.nextTitleZh, `${tag} META.nextTitleZh`);
+  D.WARM.forEach((w, k) => { zhOk(w.zh, `${tag} WARM[${k}]`); enOk(w.en, `${tag} WARM[${k}]`); if (w.ex) { zhOk(w.ex[2], `${tag} WARM[${k}].ex`); enOk(w.ex[3], `${tag} WARM[${k}].ex`) } });
+  D.P.forEach((p, i) => { zhOk(p.zh, `${tag} P[${i}]`); enOk(p.en, `${tag} P[${i}]`); if (p.note) zhOk(p.noteZh, `${tag} P[${i}].noteZh`);
+    p.parts.forEach((w, j) => { zhOk(w[2], `${tag} P[${i}].parts[${j}] ${w[0]}`); enOk(w[3], `${tag} P[${i}].parts[${j}] ${w[0]}`); hanNote(w[0], w[3]) }) });
+  D.V.forEach((w, k) => { zhOk(w[2], `${tag} V[${k}] ${w[0]}`); enOk(w[3], `${tag} V[${k}] ${w[0]}`); hanNote(w[0], w[3]) });
+  if (D.G) { zhOk(D.G.patternZh, `${tag} G.patternZh`); zhOk(D.G.explainZh, `${tag} G.explainZh`); if (D.G.mistake) zhOk(D.G.mistakeZh, `${tag} G.mistakeZh`);
+    D.G.examples.forEach((x, k) => { zhOk(x[2], `${tag} G.examples[${k}]`); enOk(x[3], `${tag} G.examples[${k}]`) }) }
+  D.D.forEach((x, k) => { zhOk(x[3], `${tag} D[${k}]`); enOk(x[4], `${tag} D[${k}]`) });
+  D.Q.forEach((q, k) => { zhOk(q.promptZh, `${tag} Q[${k}].promptZh`);
+    if (q.choicesEn) { check(q.choicesEn.length === q.choices.length, `${tag} Q[${k}]: choicesEn length`); q.choices.forEach((c, j) => zhOk(c, `${tag} Q[${k}].choices[${j}]`)) }
+    else if (q.choices) q.choices.forEach((c, j) => check(/[\u0300-\u036f]|đ/i.test(c.normalize("NFD")) || !/\b(the|is|you|it|to|and|of|I|what|how|do|this|that|please|are|my|in|at|on)\b/i.test(c), `${tag} Q[${k}].choices[${j}] "${c}" looks like an English meaning: put Chinese in choices and English in choicesEn`)) });
+  D.S.forEach((x, k) => zhOk(x.promptZh, `${tag} S[${k}].promptZh`));
+}
+for (const f of refs.filter(f => f !== "vocabulary.html")) { const tag = `reference/${f}`;
+  const R = new Function(fs.readFileSync(path.join(ROOT, "reference", f), "utf8").match(/\/\*DATA\*\/([\s\S]*?)\/\*END DATA\*\//)[1] + ";return {TITLE_ZH, SUB_ZH, SECTIONS, Q}")();
+  zhOk(R.TITLE_ZH, `${tag} TITLE_ZH`); zhOk(R.SUB_ZH, `${tag} SUB_ZH`);
+  R.SECTIONS.forEach((sec, k) => { zhOk(sec.zh, `${tag} ${sec.id} title`); sec.items.forEach((x, j) => { zhOk(x[2], `${tag} ${sec.id} item ${x[0]}`); enOk(x[3], `${tag} ${sec.id} item ${x[0]}`); hanNote(x[0], x[3]) });
+    (sec.examples || []).forEach((x, j) => { zhOk(x[2], `${tag} ${sec.id} example ${j}`); enOk(x[3], `${tag} ${sec.id} example ${j}`) });
+    check((sec.rules || []).length === (sec.rulesZh || []).length, `${tag} ${sec.id}: rulesZh must match rules`); (sec.rulesZh || []).forEach((r, j) => zhOk(r, `${tag} ${sec.id} rulesZh[${j}]`)) });
+  R.Q.forEach((q, k) => { zhOk(q.promptZh, `${tag} Q[${k}].promptZh`); if (q.choicesEn) { check(q.choicesEn.length === q.choices.length, `${tag} Q[${k}]: choicesEn length`); q.choices.forEach((c, j) => zhOk(c, `${tag} Q[${k}].choices[${j}]`)) } });
+}
+if (fs.existsSync(path.join(ROOT, VOC_F))) { const { VOCAB, TOPICS } = new Function(fs.readFileSync(path.join(ROOT, VOC_F), "utf8").match(/\/\*DATA\*\/([\s\S]*?)\/\*END DATA\*\//)[1] + ";return {VOCAB, TOPICS}")();
+  TOPICS.forEach(t => zhOk(t.zh, `${VOC_F} topic ${t.id}`)); VOCAB.forEach(e => { if (!e[5]) hanNote(e[1], e[4]) }) }
+// 汉字 hints (hanzi.js): simplified, one character per syllable, and every hint is used by some word
+for (const [k, v] of Object.entries(HAN)) { const w = k.split("@")[0], tag = `hanzi.js "${k}"`;
+  check(w === w.normalize("NFC").toLowerCase().trim(), `${tag}: key must be lower-case NFC`); check(!TRAD.test(v), `${tag}: traditional character in ${v}`);
+  const m = v.match(/^(?:(.+) )?(\p{Script=Han}+)$/u);
+  if (check(!!m, `${tag}: value must be Han characters, or "syllables Han"`)) { const part = m[1] || w, n = [...m[2]].length;
+    check(part.split(" ").length === n, `${tag}: ${n} character(s) for "${part}"`); check(!m[1] || (" " + w + " ").includes(" " + part.toLowerCase() + " "), `${tag}: "${part}" is not part of the key`) }
+  check(hanUsed.has(k), `${tag}: hint not used by any lesson word, sidebar word, vocab or reference entry`) }
+
 // ---- vocabulary page (reference/vocabulary.html): data checks against the lesson sources ----
 const dataOf = (f, names) => new Function(fs.readFileSync(path.join(ROOT, f), "utf8").match(/\/\*DATA\*\/([\s\S]*?)\/\*END DATA\*\//)[1] + `;return {${names}}`)();
 const vnorm = s => String(s).normalize("NFC").toLowerCase().replace(/[?!.,…]/g, " ").replace(/\s+/g, " ").trim();
-const VOC_F = "reference/vocabulary.html";
 if (fs.existsSync(path.join(ROOT, VOC_F)) && (!process.env.QA_ONLY || pages.includes(VOC_F))) {
   const { VOCAB, TOPICS, LESSONS } = dataOf(VOC_F, "VOCAB,TOPICS,LESSONS");
   const lord = l => l.startsWith("lesson-") ? parseInt(l.slice(7)) : 1000 + lessons.indexOf(l + ".html");
   const items = [], clipText = {};   // every V / P / word-part / grammar example in every lesson, and the text each clip was made from
   for (const f of lessons) { const L = f.replace(".html", ""), D = dataOf("lessons/" + f, "P,V,G");
     const add = (src, vi, ro, say, clip) => { items.push({ src, L, vi, ro }); clipText[`lessons/audio/${L}/${clip}.mp3`] = say || vi };
-    D.V.forEach((w, k) => add("V", w[0], w[1], w[3], `v${k}`));
-    D.P.forEach((p, i) => { add("P", p.jp, p.ro, p.say, `p${i}`); p.parts.forEach((w, j) => add("W", w[0], w[1], w[3], `p${i}_w${j}`)) });
-    if (D.G) D.G.examples.forEach((x, k) => add("G", x[0], x[1], x[3], `g${k}`)) }
+    D.V.forEach((w, k) => add("V", w[0], w[1], w[4], `v${k}`));
+    D.P.forEach((p, i) => { add("P", p.jp, p.ro, p.say, `p${i}`); p.parts.forEach((w, j) => add("W", w[0], w[1], w[4], `p${i}_w${j}`)) });
+    if (D.G) D.G.examples.forEach((x, k) => add("G", x[0], x[1], x[4], `g${k}`)) }
   const clean = g => /North|South/.test(g) ? g : g.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const seen = new Set(), tids = new Set(TOPICS.map(t => t.id));
-  for (const [t, vi, ro, en, kind, L, clip] of VOCAB) { const tag = `${VOC_F}: "${vi}"`, k = vnorm(vi);
+  for (const [t, vi, ro, zh, en, kind, L, clip] of VOCAB) { const tag = `${VOC_F}: "${vi}"`, k = vnorm(vi);
+    zhOk(zh, `${tag}: Chinese meaning`);
     check(tids.has(t), `${tag}: unknown topic ${t}`); check(!seen.has(k), `${tag}: duplicate entry`); seen.add(k);
     check(!!ro && !!en && (kind === 0 || kind === 1), `${tag}: missing guide/meaning/kind`);
     check(fs.existsSync(path.join(ROOT, "lessons", L + ".html")) && !!LESSONS[L], `${tag}: lesson ${L} missing`);
@@ -97,11 +142,13 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
     if (pg === VOC_F) {
       const V = await page.evaluate(() => VOCAB); const rows = () => page.$$eval(".wi[data-i]:not(.hidden)", r => r.map(x => +x.dataset.i));
       check((await rows()).length === V.length && await page.locator(".wi[data-i] button").count() === V.length, `${tag}: not every entry has a row with a play button`);
+      check(await page.evaluate(() => [...document.querySelectorAll(".wi[data-i]")].every(r => { const z = r.querySelector(".zh"), e = r.querySelector("small");
+        return z && e && /\p{Script=Han}/u.test(z.textContent) && (z.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) })), `${tag}: a row is missing Chinese or shows English first`);
       // audio: click every play button; each must request that entry's clip, and every clip must load
       const order = await page.evaluate(() => { window.__aud = []; const o = []; for (const b of document.querySelectorAll(".wi[data-i] button")) { o.push(+b.closest(".wi").dataset.i); b.click() } return o });
       const used = await page.evaluate(() => window.__aud), root = new URL("../", page.url());
-      check(used.length === V.length && new Set(order).size === V.length && used.every((u, n) => new URL(u, page.url()).href === new URL(V[order[n]][6], root).href), `${tag}: play buttons request the wrong audio`);
-      if (vname === "mobile") for (const c of [...new Set(V.map(e => e[6]))]) { const r = await page.request.get(new URL(c, root).href);
+      check(used.length === V.length && new Set(order).size === V.length && used.every((u, n) => new URL(u, page.url()).href === new URL(V[order[n]][7], root).href), `${tag}: play buttons request the wrong audio`);
+      if (vname === "mobile") for (const c of [...new Set(V.map(e => e[7]))]) { const r = await page.request.get(new URL(c, root).href);
         check(r.status() === 200 && /audio\/mpeg/.test(r.headers()["content-type"] || "") && (await r.body()).length > 1000, `${tag}: audio ${c} -> ${r.status()}`) }
       // topic jump menu
       for (const h of await page.$$eval("#vtoc a", a => a.map(x => x.getAttribute("href")))) check(await page.$(h) !== null, `${tag}: jump link ${h} has no target`);
@@ -110,7 +157,7 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
       const find = async (q, vi) => { await page.fill("#vsearch", q); const r = await rows(); const names = r.map(i => V[i][1]);
         check(names.includes(vi), `${tag}: search "${q}" does not find ${vi}`); check(r.length < V.length, `${tag}: search "${q}" does not filter`); return r };
       await find("cam on", "Cảm ơn"); await find("cảm ơn".normalize("NFD"), "Cảm ơn"); await find("dau", "đâu"); await find("CA PHE", "cà phê");
-      await find("coffee", "cà phê"); await find("tháng", "tháng Tám"); const r1 = await find("ngon qua", "Ngon quá!");
+      await find("coffee", "cà phê"); await find("咖啡", "cà phê"); await find("星期一", "thứ Hai"); await find("tháng", "tháng Tám"); const r1 = await find("ngon qua", "Ngon quá!");
       check(r1.every(i => /ngon qua/.test(V[i][1].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())), `${tag}: search "ngon qua" shows unrelated rows`);
       await page.fill("#vsearch", "zzqx"); check((await rows()).length === 0 && await page.isVisible("#vnone"), `${tag}: no-match message`);
       await page.screenshot({ path: path.join(SHOTS, `${vname}-${pg.replace(/\//g, "_")}-search.png`) });
@@ -136,6 +183,8 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
       check(!(await page.evaluate(() => window.__tts || 0)), `${tag}: fell back to browser TTS (missing mp3?)`);
     } else if (pg.startsWith("reference/")) {
       const R = await page.evaluate(() => ({ PAGE, SECTIONS, Q }));
+      check(await page.evaluate(() => [...document.querySelectorAll(".wi")].every(r => { const z = r.querySelector(".zh"), e = r.querySelector("small");
+        return z && e && /\p{Script=Han}/u.test(z.textContent) && (z.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) })), `${tag}: a word is missing Chinese or shows English first`);
       const exp = []; R.SECTIONS.forEach((sec, k) => { sec.items.forEach((_, j) => exp.push(`s${k}_i${j}`)); (sec.examples || []).forEach((_, j) => exp.push(`s${k}_e${j}`)) });
       R.Q.forEach((q, k) => { check(!!q.say, `${tag}: Q${k + 1} has no audio`); if (q.say) exp.push(`q${k}`) });
       const url = f => new URL(`audio/${R.PAGE}/${f}.mp3`, page.url()).href;
@@ -169,10 +218,22 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
     }
     if (pg.startsWith("lessons/")) {
       const D = await page.evaluate(() => ({ LESSON, META, P, V, WARM, G, D, Q, S }));
+      // Chinese is rendered before English: phrase cards, word parts, sidebar, examples, dialogue lines, quiz and speak-back prompts
+      const ord = await page.evaluate(() => { const bad = [], han = /\p{Script=Han}/u;
+        const before = (a, b) => a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const pairs = [[".card .jp ~ .zh", ".card .jp ~ .en2"], [".part .pz", ".part small"], [".vi .pz", ".vi small"], [".ex .zh", ".ex .en2"], [".dl .dzh", ".dl .den"]];
+        for (const [zs, es] of pairs) { const zh = [...document.querySelectorAll(zs)], en = [...document.querySelectorAll(es)];
+          if (zh.length !== en.length) bad.push(`${zs}: ${zh.length} Chinese vs ${en.length} English`);
+          zh.forEach((z, i) => { if (!han.test(z.textContent)) bad.push(`${zs} #${i} has no Chinese`); if (!before(z, en[i])) bad.push(`${zs} #${i} not before English`) }) }
+        for (const q of document.querySelectorAll(".qq .qp")) { const e = q.querySelector(".en2"), t = q.textContent; const hi = t.search(han);
+          if (hi < 0 || !e || hi > t.indexOf(e.textContent)) bad.push(`quiz/speak-back prompt "${t.slice(0, 30)}" not Chinese-first`) }
+        if (!han.test(document.querySelector("h1")?.firstChild?.textContent || "")) bad.push("h1 not Chinese-first");
+        return bad.slice(0, 6) });
+      check(!ord.length, `${tag}: Chinese-first layout: ${ord.join(" | ")}`);
       // expected audio for every item
       const exp = [];
       D.V.forEach((_, k) => exp.push(`v${k}`)); D.P.forEach((p, i) => { exp.push(`p${i}`, `p${i}_slow`); p.parts.forEach((_, j) => exp.push(`p${i}_w${j}`)) });
-      D.WARM.forEach((w, k) => { exp.push(w.ref || `r${k}`); if (w.ex) exp.push(w.ex[3] || `x${k}`) }); if (D.G) D.G.examples.forEach((_, k) => exp.push(`g${k}`));
+      D.WARM.forEach((w, k) => { exp.push(w.ref || `r${k}`); if (w.ex) exp.push(w.ex[4] || `x${k}`) }); if (D.G) D.G.examples.forEach((_, k) => exp.push(`g${k}`));
       D.D.forEach((_, k) => exp.push(`d${k}`)); D.Q.forEach((q, k) => { if (q.type === "listen" || q.type === "order" || q.say) check(!!q.say, `${tag}: Q${k + 1} has no audio`); if (q.say) exp.push(`q${k}`) });
       D.S.forEach((_, k) => exp.push(`s${k}`));
       const url = f => new URL((f.includes(":") ? `audio/${f.split(":")[0]}/${f.split(":")[1]}` : `audio/${D.LESSON}/${f}`) + ".mp3", page.url()).href;
