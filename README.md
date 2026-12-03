@@ -25,8 +25,8 @@ View via githack (GitHub Pages is not used): `https://rawcdn.githack.com/wzwow/v
    - Topic for lesson N comes from `plan.html`.
    - Pronunciation guides must follow `docs/guide-conventions.md` (reuse existing guides for known words).
 2. Audio: `pip install edge-tts` then `python3 make_audio.py lessons/lesson-N.html` (female voice `vi-VN-HoaiMyNeural`; writes `lessons/audio/lesson-N/*.mp3`).
-3. Add a line to `NAV` in `nav.js`, a card in `index.html`, set the previous lesson's `META.next`, and in `plan.html` bump `DONE` (in the progress card, mark the lesson ✅ with a link, move "next up").
-   `NAV` lines have a Chinese `zh` title and an English `title`; the `index.html` card has a Chinese `tz` line above the English `t` line; in `plan.html` write the item as `中文 <span class="en">English</span>`.
+3. Add a line to `NAV` in `nav.js`, a card in `index.html`, set the previous lesson's `META.next`, and in `plan.html` bump `DONE` (in the progress card, mark the lesson ✅ with a link, move "next up"; the progress card has a Chinese line with the English repeated below it in `.en`).
+   `NAV` lines have a Chinese `zh` title and an English `title`; the `index.html` card has a Chinese `tz` line above the English `t` line, then a Chinese `dz` gist (the phrase meanings), then the Vietnamese `d` teaser; in `plan.html` write the item as `中文 <span class="en">English</span>`.
    Then add the lesson's new words to `reference/vocabulary.html` (see *Vocabulary page* below) with their Chinese meaning: every `V` sidebar word and every `P` phrase card, plus any useful new word-breakdown `parts`. `npm run qa` fails if a sidebar word or phrase card is missing there.
 4. Commit and push to `main`; the mp3s are pushed directly with `git` (no unpack Action in this repo: the box's gh token lacks the `workflow` scope needed to add one, and it isn't needed).
 5. Share pinned URLs: `https://rawcdn.githack.com/wzwow/vietnamese-lessons/<new-sha>/lessons/lesson-N.html`.

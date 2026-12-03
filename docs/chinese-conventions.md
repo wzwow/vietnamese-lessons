@@ -42,7 +42,7 @@ Helpful, already used:
 - Word order that is **opposite** to Chinese (point it out): `này` after the noun (`món này` 这道菜), part of day after the time
   (`bảy giờ sáng` 早上七点), date day → month (`ngày 15 tháng 8` 八月十五号), place after the verb (`làm việc ở công ty` 在公司工作),
   “my” after the noun (`bạn tôi` 我的朋友).
-- Weekdays: `thứ Hai` = 星期一 (the number is one higher than Chinese).
+- Weekdays: `thứ Hai` = 星期一 (the Vietnamese number is one higher than the Chinese weekday number: thứ Ba = 星期二).
 - Big numbers go in thousands (no 万): `mười nghìn` = 一万, `một trăm nghìn` = 十万.
 - Sounds: `kh` ≈ pinyin h; `c/k/q` unaspirated ≈ pinyin g; `th` aspirated ≈ pinyin t; Northern `tr/ch` ≈ unaspirated (pinyin j/zh);
   `ơ` ≈ the e of 饿; Northern `d/gi/r` = English z (not pinyin z).
@@ -62,3 +62,5 @@ the vocabulary page and the common-words page.
 Deliberately left out (uncertain or debated etymology): thích (適?), chị (姊?), được (得?), giờ (時?), nghìn (千?), trăm, phút,
 tài xế, phở, bên (邊?), đồng (銅?), cái (個?). Add them only with a reliable source.
 Personal names (Minh, Mai, Lan) get no hint: a name's characters depend on the person.
+Some Sino-Vietnamese words were coined or popularised via Japanese (bác sĩ 博士, điện thoại 电话, nhà vệ sinh 卫生). The hint shows the written source only; the modern Chinese meaning can differ (bác sĩ = doctor, but Mandarin 博士 = PhD), and the page legend says so.
+Hints were re-checked against Wiktionary's Vietnamese etymologies (Dec 2026): every hint key (or its Sino-Vietnamese syllable, for compounds) is listed there as Sino-Vietnamese. giờ (時) and lỗi (纇) are also listed there but are nativised doublets, so they stay out until someone wants them.
