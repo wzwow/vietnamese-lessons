@@ -27,6 +27,8 @@ const NAV = [
   { zh: "第 20 课：复习（日常生活）", title: "Lesson 20: Review (Everyday life)", href: "lessons/lesson-20.html" },
   { zh: "第 21 课：问路", title: "Lesson 21: Asking directions", href: "lessons/lesson-21.html" },
   { zh: "第 22 课：叫车和坐 Grab", title: "Lesson 22: Booking & riding a Grab", href: "lessons/lesson-22.html" },
+  { zh: "周五复习：问路和坐 Grab（第 21–22 课）", title: "Friday review: directions & Grab rides (lessons 21–22)", href: "lessons/review-week-6.html" },
+  { zh: "第 23 课：在机场", title: "Lesson 23: At the airport", href: "lessons/lesson-23.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
