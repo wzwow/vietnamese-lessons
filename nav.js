@@ -31,6 +31,7 @@ const NAV = [
   { zh: "第 23 课：在机场", title: "Lesson 23: At the airport", href: "lessons/lesson-23.html" },
   { zh: "周五复习：机场和出行（第 23 课）", title: "Friday review: airport + travel mix (lesson 23)", href: "lessons/review-week-7.html" },
   { zh: "第 24 课：在酒店", title: "Lesson 24: At the hotel", href: "lessons/lesson-24.html" },
+  { zh: "第 25 课：复习（问路、Grab、机场、酒店）", title: "Lesson 25: Review (directions, Grab, airport, hotel)", href: "lessons/lesson-25.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
