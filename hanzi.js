@@ -11,6 +11,8 @@ const HAN = {
   "cảm ơn": "感恩",
   "chủ nhật": "主日",
   "công ty": "公司",
+  "chỉ@only": "只",
+  "cửa hàng": "hàng 行",
   "cuối tuần": "tuần 旬",
   "địa chỉ": "地址",
   "điện thoại": "电话",
