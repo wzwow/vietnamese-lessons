@@ -36,6 +36,7 @@ const NAV = [
   { zh: "周五复习：购物和酒店（第 26 课）", title: "Friday review: shopping + hotel mix (lesson 26)", href: "lessons/review-week-8.html" },
   { zh: "第 27 课：颜色和尺码", title: "Lesson 27: Colours & sizes", href: "lessons/lesson-27.html" },
   { zh: "第 28 课：遇到问题和求助", title: "Lesson 28: Problems & asking for help", href: "lessons/lesson-28.html" },
+  { zh: "第 29 课：健康和药店", title: "Lesson 29: Health & the pharmacy", href: "lessons/lesson-29.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted

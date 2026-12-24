@@ -6,6 +6,7 @@
 // Only add words whose Chinese origin is well established; never add native Vietnamese words. See docs/chinese-conventions.md.
 const HAN = {
   "bác sĩ": "博士",
+  "bệnh viện": "病院",
   "bạn": "伴",
   "bị": "被",
   "cảm": "感",
@@ -19,6 +20,8 @@ const HAN = {
   "địa chỉ": "地址",
   "điện thoại": "电话",
   "đường@sugar": "糖",
+  "đầu": "头",
+  "đau đầu": "đầu 头",
   "hành lý": "行李",
   "hiểu": "晓",
   "hộ chiếu": "护照",
