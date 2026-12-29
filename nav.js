@@ -38,6 +38,7 @@ const NAV = [
   { zh: "第 28 课：遇到问题和求助", title: "Lesson 28: Problems & asking for help", href: "lessons/lesson-28.html" },
   { zh: "第 29 课：健康和药店", title: "Lesson 29: Health & the pharmacy", href: "lessons/lesson-29.html" },
   { zh: "第 30 课：复习（旅行）", title: "Lesson 30: Review (Travel)", href: "lessons/lesson-30.html" },
+  { zh: "第 31 课：你的工作", title: "Lesson 31: Your job", href: "lessons/lesson-31.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
