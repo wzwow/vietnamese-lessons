@@ -5,6 +5,12 @@
 // A key ending in "@text" only applies when the English meaning contains that text (for words with two unrelated meanings).
 // Only add words whose Chinese origin is well established; never add native Vietnamese words. See docs/chinese-conventions.md.
 const HAN = {
+  "dịch vụ": "役务",
+  "sản phẩm": "产品",
+  "giới thiệu": "介绍",
+  "chất lượng": "质量",
+  "cung cấp": "供给",
+  "miễn phí": "免费",
   "bác sĩ": "博士",
   "bệnh viện": "病院",
   "bạn": "伴",
