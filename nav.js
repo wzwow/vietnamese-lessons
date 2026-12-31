@@ -40,6 +40,7 @@ const NAV = [
   { zh: "第 30 课：复习（旅行）", title: "Lesson 30: Review (Travel)", href: "lessons/lesson-30.html" },
   { zh: "第 31 课：你的工作", title: "Lesson 31: Your job", href: "lessons/lesson-31.html" },
   { zh: "第 32 课：你的服务", title: "Lesson 32: Your services", href: "lessons/lesson-32.html" },
+  { zh: "第 33 课：启动项目", title: "Lesson 33: Starting a project", href: "lessons/lesson-33.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
