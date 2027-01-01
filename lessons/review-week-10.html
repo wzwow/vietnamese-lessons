@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
+h1{font-size:26px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}h2.sh{font-size:20px;margin:30px 0 4px}p.shd{color:#666;margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
+.jp{font-size:30px;font-weight:600}.ro{color:#b5452b;font-style:italic;margin:4px 0}.en{font-size:17px;margin-bottom:12px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.part{background:#f1ede4;border-radius:10px;padding:8px 10px;text-align:center;cursor:pointer}
+.part b{display:block;font-size:18px}.part small{color:#666}
+.note{font-size:14px;color:#555;border-left:3px solid #e0c9a6;padding-left:10px;margin:10px 0}
+button{border:0;border-radius:999px;padding:10px 16px;margin:6px 6px 0 0;font-size:15px;cursor:pointer;background:#222;color:#fff}
+button.alt{background:#e9e4da;color:#222}button.sm{padding:6px 12px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+.res{margin-top:10px;font-size:15px;min-height:20px}.ok{color:#2a7a3a}.bad{color:#b5452b}
+/* progress */
+.pips{display:flex;gap:6px;margin-bottom:10px}.pips i{flex:1;font-style:normal;text-align:center;font-size:12px;padding:5px 0;border-radius:999px;background:#f1ede4;color:#777}
+.pips i.on{background:#222;color:#fff}.pips i.done{background:#e0c9a6;color:#222}
+.bar{height:10px;background:#f1ede4;border-radius:999px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:#b5452b;border-radius:999px}
+.muted{color:#777;font-size:13px}
+@media(max-width:480px){.pips .pl{display:none}.pips i{font-size:13px}}
+/* warm-up */
+.wu{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.wu:last-child{border-bottom:0}
+.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}.wu .a .ex b{font-size:18px}.wu .q .en2{display:block}
+.rate button{background:#f1ede4;color:#222;padding:6px 10px;font-size:18px}.rate button.sel{background:#e0c9a6;outline:2px solid #b5452b}
+/* grammar */
+.pat{background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:600;text-align:center;margin-bottom:12px}
+.ex{background:#f1ede4;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}.ex b{font-size:19px}.ex .ro{margin:2px 0}
+.mis{font-size:14px;background:#fbeee9;border-radius:10px;padding:10px 12px;margin-top:12px}
+/* dialogue */
+.dl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.dl:last-child{border-bottom:0}
+.who{flex:0 0 58px;font-size:12px;font-weight:700;text-transform:uppercase;color:#777;padding-top:6px}.dl.you .who{color:#b5452b}
+.dl .tx{flex:1}.dl .tx b{font-size:19px}.dl .ro,.dl .den{font-size:14px}.dl .den{color:#555}
+.dl.playing{background:#fbf6ec;border-radius:10px}
+body.noro .dl .ro{display:none}body.noen .dl .den{display:none}
+.hid{display:none}.dl .yp{color:#777;font-style:italic}
+/* quiz */
+.qq{padding:12px 0;border-bottom:1px solid #eee}.qq:last-child{border-bottom:0}.qq .qp{font-size:17px;margin-bottom:6px}
+.ch button{background:#f1ede4;color:#222}.ch button.right{background:#2a7a3a;color:#fff}.ch button.wrong{background:#b5452b;color:#fff}
+.tiles button{background:#f1ede4;color:#222;font-size:18px}.ans{min-height:34px;font-size:20px;border-bottom:2px dashed #e0c9a6;margin:8px 0;padding:4px 0}
+.score{font-size:18px;font-weight:600;margin-top:10px}
+/* vocab */
+.vocab h2{font-size:17px;margin:0 0 10px}.vi{background:#f1ede4;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.vi:active{background:#e0c9a6}.vi b{font-size:19px}.vi .r{color:#b5452b;font-style:italic;font-size:13px}.vi small{display:block;color:#666;font-size:13px}
+@media(min-width:1200px){body{padding-right:260px!important;max-width:1280px!important}.vocab{position:fixed;top:24px;right:20px;width:220px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;margin:0}}
+/* Chinese first, English second (smaller, muted) */
+.zh{font-size:19px;color:#222;margin:2px 0}.en2{font-size:14px;color:#888}.card>.en2{margin-bottom:12px}
+h1 .h1e{display:block;font-size:15px;font-weight:400;color:#888;margin-top:2px}p.sub .en2{display:block;margin-top:2px}h2.sh .se{font-size:14px;font-weight:400;color:#888;margin-left:6px}p.shd .en2{font-size:13px}
+.part .pz{display:block;font-size:14px;color:#222}.part small{display:block;color:#888;font-size:12px}
+.han{display:inline-block;font-style:normal;font-weight:400;font-size:12px;line-height:1.4;color:#8a5a2b;background:#fff;border:1px solid #e0c9a6;border-radius:6px;padding:0 5px;margin:2px 0 0 4px;vertical-align:middle;white-space:nowrap}
+.note .ne,.mis .ne,.pat .ne{display:block;color:#888;font-size:13px;margin-top:4px}.pat .ne{color:#bbb;font-size:14px;font-weight:400}.gx .ne{display:block;color:#888;font-size:14px;margin-top:6px}
+.ex .zh,.dl .dzh{font-size:16px;margin:0}.dl .dzh{color:#222}.qq .qp .en2{display:block;font-size:13px}.ch button small{display:block;font-size:12px;opacity:.75}
+.vi .pz{display:block;color:#222;font-size:14px}.legend{font-size:13px;color:#888;margin:-4px 0 12px}
+body.noen .dl .dzh{display:none}
+.fin{text-align:center}.fin a{color:#b5452b;font-weight:600}
+</style></head><body>
+<div id="page"></div>
+<aside class="card vocab" id="vocab"></aside>
+<script src="../hanzi.js"></script>
+<script>
+/*DATA*/
+// Data for this lesson. Chinese first: every item has zh (简体 meaning, shown first) and en (English, shown smaller). See README and docs/chinese-conventions.md.
+const LESSON = "review-week-10";
+const TITLE_ZH = "周五复习：工作、服务和启动项目";
+const TITLE = "Friday review: jobs, services & starting a project";
+const SUB_ZH = "复习日：回顾第 31–33 课的句子（工作、服务、启动项目），加上第 11 课和第 22 课各一句，然后自测。";
+const SUB = "Review day: bring back phrases from lessons 31–33 (jobs, services, starting a project), plus one phrase each from lessons 11 and 22, then test yourself.";
+const META = {"stage":4,"week":10,"lesson":33,"total":60,"review":true,"label":"Phase 4 · Friday review of lessons 31–33 (+ lessons 11 and 22)","prev":"lesson-33.html","prevTitle":"Lesson 33: Starting a project","prevTitleZh":"第 33 课：启动项目","next":"","nextTitle":""};
+const WARM = [
+  {"ref":"lesson-31:p0","jp":"Bạn làm nghề gì?","ro":"bahn lahm ngay zee","zh":"你是做什么工作的？","en":"What do you do for a living?","ex":["Tôi là giáo viên. Còn bạn?","toy lah zow vee-uhn. gawn bahn","我是老师。你呢？","I'm a teacher. And you?","lesson-31:d1"]},
+  {"ref":"lesson-31:p2","jp":"Tôi làm việc ở văn phòng.","ro":"toy lahm vee-uhk uh vahn fawng","zh":"我在办公室工作。","en":"I work in an office.","ex":["Minh làm việc ở văn phòng.","ming lahm vee-uhk uh vahn fawng","Minh 在办公室工作。","Minh works in an office."]},
+  {"ref":"lesson-31:p3","jp":"Đây là đồng nghiệp của tôi.","ro":"day lah dohm ngee-uhp goo-uh toy","zh":"这是我的同事。","en":"This is my colleague.","ex":["Đây là đồng nghiệp của Mai.","day lah dohm ngee-uhp goo-uh my","这是 Mai 的同事。","This is Mai's colleague."]},
+  {"ref":"lesson-32:p0","jp":"Bạn cung cấp dịch vụ gì?","ro":"bahn goong guhp zik voo zee","zh":"你提供什么服务？","en":"What services do you provide?","ex":["Công ty của bạn cung cấp dịch vụ gì?","gohng tee goo-uh bahn goong guhp zik voo zee","你们公司提供什么服务？","What services does your company provide?","lesson-32:g0"]},
+  {"ref":"lesson-32:p2","jp":"Tôi muốn giới thiệu sản phẩm của chúng tôi.","ro":"toy moo-uhn zuh-ee tee-yeh-oo sahn fuhm goo-uh choong toy","zh":"我想介绍一下我们的产品。","en":"I would like to introduce our products.","ex":["Tôi muốn giới thiệu dịch vụ này cho bạn.","toy moo-uhn zuh-ee tee-yeh-oo zik voo nigh chaw bahn","我想向你介绍这项服务。","I would like to introduce this service to you.","lesson-32:g2"]},
+  {"ref":"lesson-32:p3","jp":"Sản phẩm này có chất lượng tốt.","ro":"sahn fuhm nigh gaw chuht luh-uhng toht","zh":"这款产品质量很好。","en":"This product is of good quality.","ex":["Khách hàng rất thích sản phẩm này.","khaik hahng zuht tik sahn fuhm nigh","客户很喜欢这款产品。","Customers really like this product.","lesson-32:g3"]},
+  {"ref":"lesson-33:p0","jp":"Chúng ta họp trước khi bắt đầu nhé.","ro":"choong tah hawp chuh-uhk khee baht dow nyeh","zh":"我们开始之前先开个会吧。","en":"Let's have a meeting before we start.","ex":["Trước khi bắt đầu, chúng ta cần xem kế hoạch.","chuh-uhk khee baht dow, choong tah guhn sem gay hwaik","开始之前，我们需要看一下计划。","Before we start, we need to look at the plan.","lesson-33:g0"]},
+  {"ref":"lesson-33:p1","jp":"Bạn gửi yêu cầu cho tôi được không?","ro":"bahn guh-ee ee-yeh-oo gow chaw toy duh-uhk khohm","zh":"你能把需求发给我吗？","en":"Could you send me the requirements?","ex":["Khách hàng đã gửi yêu cầu cho tôi.","khaik hahng dah guh-ee ee-yeh-oo gow chaw toy","客户已经把需求发给我了。","The client has already sent me the requirements.","lesson-33:g1"]},
+  {"ref":"lesson-33:p3","jp":"Chúng ta bắt đầu vào thứ Hai tuần sau.","ro":"choong tah baht dow vow tuh high twuhn sow","zh":"我们下星期一开始。","en":"We'll start next Monday.","ex":["Dự án này bắt đầu vào ngày mai.","zuh ahn nigh baht dow vow ngigh my","这个项目明天开始。","This project starts tomorrow.","lesson-33:g3"]},
+  {"ref":"lesson-11:p3","jp":"Tôi làm việc ở một công ty.","ro":"toy lahm vee-uhk uh moht gohng tee","zh":"我在一家公司工作。","en":"I work at a company.","ex":["Tôi đến từ Hà Nội. Tôi làm việc ở một công ty.","toy dayn tuh hah noy. toy lahm vee-uhk uh moht gohng tee","我来自河内。我在一家公司工作。","I'm from Hà Nội. I work at a company.","lesson-11:d4"]},
+  {"ref":"lesson-22:p3","jp":"Mất bao lâu?","ro":"muht bow low","zh":"要多久？","en":"How long does it take?","ex":["Mất mười lăm phút.","muht muh-ee lahm foot","要十五分钟。","It takes fifteen minutes.","lesson-22:d3"]},
+];
+const P = [];
+const V = [["đồng nghiệp","dohm ngee-uhp","同事","colleague"],["kỹ sư","gee suh","工程师","engineer"],["dịch vụ","zik voo","服务","service"],["chất lượng","chuht luh-uhng","质量","quality"],["dự án","zuh ahn","项目","project"],["kế hoạch","gay hwaik","计划","plan"]];
+const G = {"patternZh":"là + 职业 · làm việc ở + 地点 · cung cấp + 服务 · chúng tôi / chúng ta · trước khi + 动作 · vào + 星期或日期","pattern":"là + job · làm việc ở + place · cung cấp + service · chúng tôi / chúng ta · trước khi + action · vào + weekday or date","explainZh":"<b>第 31 课：工作。</b>问职业说 <b>Bạn làm nghề gì?</b>（你是做什么工作的？），回答用 <b>là</b> + 职业：<b>Tôi là giáo viên.</b>（我是老师。）说工作地点，地点放在 <b>làm việc ở</b> 后面：<b>Tôi làm việc ở văn phòng.</b>（我在办公室工作。）这和汉语的语序相反。<b>của tôi</b>（我的）也放在名词后面：<b>đồng nghiệp của tôi</b>（我的同事）。<b>công việc</b> 是名词“工作”，<b>làm việc</b> 是动词“工作”。<br><b>第 32 课：服务。</b><b>cung cấp</b>（提供）后面直接接服务或产品：<b>Chúng tôi cung cấp dịch vụ sửa xe.</b>（我们提供修车服务。）具体内容放在 <b>dịch vụ</b> 后面，<b>gì</b>（什么）和 <b>này</b>（这）也放在名词后面：<b>dịch vụ gì</b>（什么服务）、<b>sản phẩm này</b>（这款产品）。向某人介绍时，<b>cho</b> + 人放在后面：<b>Tôi muốn giới thiệu dịch vụ này cho bạn.</b>（我想向你介绍这项服务。）<br><b>第 33 课：启动项目。</b><b>chúng ta</b>（我们）包括听话的人，<b>chúng tôi</b> 通常不包括对方。<b>trước khi</b> 放在动作前面：<b>trước khi bắt đầu</b>（开始之前）。说哪一天，用 <b>vào</b> + 星期或日期：<b>Chúng ta bắt đầu vào thứ Hai tuần sau.</b>（我们下星期一开始。）礼貌地请对方做某事，句末加 <b>được không?</b>：<b>Bạn gửi yêu cầu cho tôi được không?</b>（你能把需求发给我吗？）以前学过：问时长用第 22 课的 <b>Mất bao lâu?</b>（要多久？），回答可以说 <b>Dự án này mất khoảng hai tuần.</b>（这个项目大约需要两周。）<br><b>发音：</b>北方口音中，<b>dịch vụ</b>、<b>dự án</b> 开头的 d 和 <b>giáo viên</b>、<b>giới thiệu</b> 开头的 gi 都读英语 z 的音（不是拼音 z）。<b>dịch vụ</b> 两个音节都是 nặng 调，读得低、短。","explain":"<b>Lesson 31: jobs.</b> Ask about a job with <b>Bạn làm nghề gì?</b> (What do you do for a living?), and answer with <b>là</b> + job: <b>Tôi là giáo viên.</b> (I'm a teacher.) For where you work, the place follows <b>làm việc ở</b>: <b>Tôi làm việc ở văn phòng.</b> (I work in an office.) This is the opposite order to Chinese. <b>của tôi</b> (my) also follows the noun: <b>đồng nghiệp của tôi</b> (my colleague). <b>công việc</b> is the noun “work / job”; <b>làm việc</b> is the verb “to work”.<br><b>Lesson 32: services.</b> <b>cung cấp</b> (to provide) is followed directly by the service or product: <b>Chúng tôi cung cấp dịch vụ sửa xe.</b> (We provide vehicle repair services.) The specific service follows <b>dịch vụ</b>, and <b>gì</b> (what) and <b>này</b> (this) also follow the noun: <b>dịch vụ gì</b> (what services), <b>sản phẩm này</b> (this product). When introducing something to someone, put <b>cho</b> + person afterwards: <b>Tôi muốn giới thiệu dịch vụ này cho bạn.</b> (I would like to introduce this service to you.)<br><b>Lesson 33: starting a project.</b> <b>chúng ta</b> (we) includes the listener; <b>chúng tôi</b> usually does not. <b>trước khi</b> comes before the action: <b>trước khi bắt đầu</b> (before starting). For the day, use <b>vào</b> + a weekday or date: <b>Chúng ta bắt đầu vào thứ Hai tuần sau.</b> (We'll start next Monday.) To make a polite request, end with <b>được không?</b>: <b>Bạn gửi yêu cầu cho tôi được không?</b> (Could you send me the requirements?) From earlier lessons: ask about duration with <b>Mất bao lâu?</b> (How long does it take?) from lesson 22; you can answer <b>Dự án này mất khoảng hai tuần.</b> (This project will take about two weeks.)<br><b>Pronunciation:</b> In Northern Vietnamese, the initial d in <b>dịch vụ</b> and <b>dự án</b> and the initial gi in <b>giáo viên</b> and <b>giới thiệu</b> all sound like English z (not pinyin z). Both syllables of <b>dịch vụ</b> have the nặng tone and are low and short.","examples":[["Tôi là kỹ sư.","toy lah gee suh","我是工程师。","I'm an engineer."],["Dịch vụ này là miễn phí.","zik voo nigh lah mee-uhn fee","这项服务是免费的。","This service is free of charge."],["Xin chào Minh! Dự án này bắt đầu khi nào?","sin chow ming! zuh ahn nigh baht dow khee now","你好，Minh！这个项目什么时候开始？","Hello, Minh! When does this project start?"],["Mục tiêu của dự án này là gì?","mook tee-yeh-oo goo-uh zuh ahn nigh lah zee","这个项目的目标是什么？","What is the goal of this project?"],["Dự án này mất khoảng hai tuần.","zuh ahn nigh muht khwahng high twuhn","这个项目大约需要两周。","This project will take about two weeks."]],"mistakeZh":"地点放在动词后面：说 Tôi làm việc ở văn phòng（我在办公室工作）。“修车服务”是 dịch vụ sửa xe，不是 sửa xe dịch vụ。“这个项目”是 dự án này，不是 này dự án。“开始之前”是 trước khi bắt đầu，不是 bắt đầu trước khi。说职业时别漏掉 là：说 Tôi là giáo viên，不要说 Tôi giáo viên。","mistake":"The place follows the verb: say Tôi làm việc ở văn phòng (I work in an office). “Vehicle repair services” is dịch vụ sửa xe, not sửa xe dịch vụ. “This project” is dự án này, not này dự án. “Before starting” is trước khi bắt đầu, not bắt đầu trước khi. Don’t leave out là when naming a job: say Tôi là giáo viên, not Tôi giáo viên."};
+const DTITLE_ZH = "";
+const DTITLE = "";
+const D = [];
+const Q = [
+  {"type":"choose","promptZh":"“你是做什么工作的？”怎么说？","prompt":"How do you say “What do you do for a living?”","choices":["Công việc của bạn thế nào?","Bạn làm nghề gì?","Bạn cung cấp dịch vụ gì?"],"answer":1,"say":"Bạn làm nghề gì?"},
+  {"type":"listen","promptZh":"听一听，是什么意思？","prompt":"Listen. What does it mean?","say":"Đây là đồng nghiệp của tôi.","choices":["这是我的同事。","我是老师。","这是我的客户。"],"choicesEn":["This is my colleague.","I'm a teacher.","This is my client."],"answer":0},
+  {"type":"choose","promptZh":"“我在办公室工作。”怎么说？","prompt":"How do you say “I work in an office.”","choices":["Tôi là giáo viên.","Tôi làm việc ở một công ty.","Tôi làm việc ở văn phòng."],"answer":2,"say":"Tôi làm việc ở văn phòng."},
+  {"type":"choose","promptZh":"“kỹ sư” 是什么意思？","prompt":"What does “kỹ sư” mean?","choices":["老师","工程师","同事"],"choicesEn":["teacher","engineer","colleague"],"answer":1,"say":"kỹ sư"},
+  {"type":"listen","promptZh":"听一听，是什么意思？","prompt":"Listen. What does it mean?","say":"Chúng tôi cung cấp dịch vụ sửa xe.","choices":["我们需要修车。","我们提供修车服务。","修车服务是免费的。"],"choicesEn":["We need to repair a vehicle.","We provide vehicle repair services.","Vehicle repair services are free of charge."],"answer":1},
+  {"type":"choose","promptZh":"哪个词的意思是“质量”？","prompt":"Which word means “quality”?","choices":["chất lượng","sản phẩm","dịch vụ"],"answer":0,"say":"chất lượng"},
+  {"type":"choose","promptZh":"“我想向你介绍这项服务。”怎么说？","prompt":"How do you say “I would like to introduce this service to you.”","choices":["Tôi muốn giới thiệu sản phẩm của chúng tôi.","Sản phẩm này có chất lượng tốt.","Tôi muốn giới thiệu dịch vụ này cho bạn."],"answer":2,"say":"Tôi muốn giới thiệu dịch vụ này cho bạn."},
+  {"type":"listen","promptZh":"听一听，是什么意思？","prompt":"Listen. What does it mean?","say":"Dịch vụ này là miễn phí.","choices":["这项服务是免费的。","这项服务要多少钱？","这款产品质量很好。"],"choicesEn":["This service is free of charge.","How much does this service cost?","This product is of good quality."],"answer":0},
+  {"type":"choose","promptZh":"“dự án” 是什么意思？","prompt":"What does “dự án” mean?","choices":["计划","需求","项目"],"choicesEn":["plan","requirement","project"],"answer":2,"say":"dự án"},
+  {"type":"choose","promptZh":"“你能把需求发给我吗？”怎么说？","prompt":"How do you say “Could you send me the requirements?”","choices":["Bạn gửi yêu cầu cho tôi được không?","Mục tiêu của dự án này là gì?","Bạn giúp tôi được không?"],"answer":0,"say":"Bạn gửi yêu cầu cho tôi được không?"},
+  {"type":"listen","promptZh":"听一听，是什么意思？","prompt":"Listen. What does it mean?","say":"Chúng ta họp trước khi bắt đầu nhé.","choices":["我们下星期一开始。","我们开始之前先开个会吧。","我们一起看看计划吧。"],"choicesEn":["We'll start next Monday.","Let's have a meeting before we start.","Let's look at the plan together."],"answer":1},
+  {"type":"choose","promptZh":"“我们下星期一开始。”怎么说？","prompt":"How do you say “We'll start next Monday.”","choices":["Dự án này bắt đầu vào ngày mai.","Dự án này mất khoảng hai tuần.","Chúng ta bắt đầu vào thứ Hai tuần sau."],"answer":2,"say":"Chúng ta bắt đầu vào thứ Hai tuần sau."},
+  {"type":"listen","promptZh":"听一听，是什么意思？","prompt":"Listen. What does it mean?","say":"Mất bao lâu?","choices":["要多久？","几点了？","这个多少钱？"],"choicesEn":["How long does it take?","What time is it?","How much is this one?"],"answer":0},
+  {"type":"order","promptZh":"把词排成正确的顺序：“这个项目的目标是什么？”","prompt":"Put the words in order: “What is the goal of this project?”","tiles":["Mục tiêu","của","dự án này","là","gì?"],"answer":"Mục tiêu của dự án này là gì?","say":"Mục tiêu của dự án này là gì?"},
+  {"type":"order","promptZh":"把词排成正确的顺序：“我们提供修车服务。”","prompt":"Put the words in order: “We provide vehicle repair services.”","tiles":["Chúng tôi","cung cấp","dịch vụ","sửa xe."],"answer":"Chúng tôi cung cấp dịch vụ sửa xe.","say":"Chúng tôi cung cấp dịch vụ sửa xe."},
+];
+const S = [
+  {"promptZh":"问对方是做什么工作的。","prompt":"Ask someone what they do for a living.","jp":"Bạn làm nghề gì?","ro":"bahn lahm ngay zee"},
+  {"promptZh":"介绍自己是工程师，然后说这是你的同事。","prompt":"Introduce yourself as an engineer, then introduce this person as your colleague.","jp":"Tôi là kỹ sư. Đây là đồng nghiệp của tôi.","ro":"toy lah gee suh. day lah dohm ngee-uhp goo-uh toy"},
+  {"promptZh":"提出向对方介绍自己公司的产品，再告诉对方这款产品质量很好。","prompt":"Say you would like to introduce your products, then tell the person this product is of good quality.","jp":"Tôi muốn giới thiệu sản phẩm của chúng tôi. Sản phẩm này có chất lượng tốt.","ro":"toy moo-uhn zuh-ee tee-yeh-oo sahn fuhm goo-uh choong toy. sahn fuhm nigh gaw chuht luh-uhng toht"},
+  {"promptZh":"问对方这个项目的目标是什么，再建议大家开始之前先开个会。","prompt":"Ask what the goal of this project is, then suggest having a meeting before starting.","jp":"Mục tiêu của dự án này là gì? Chúng ta họp trước khi bắt đầu nhé.","ro":"mook tee-yeh-oo goo-uh zuh ahn nigh lah zee? choong tah hawp chuh-uhk khee baht dow nyeh"},
+];
+/*END DATA*/
+// ---------- engine (shared by every lesson; edit data above, not below) ----------
+// Chinese (zh) is shown first; English (en) underneath, smaller. 汉字 hints come from ../hanzi.js (han()).
+const $=id=>document.getElementById(id);
+const A=f=>f.includes(":")?`audio/${f.split(":")[0]}/${f.split(":")[1]}.mp3`:`audio/${LESSON}/${f}.mp3`;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const H=(vi,en)=>{const h=typeof han==="function"?han(vi,en):"";return h?`<span class="han" title="汉越词 Sino-Vietnamese">${h}</span>`:""};
+const E=en=>en?`<span class="en2">${en}</span>`:"";
+const WHO={you:"你",Staff:"店员",Seller:"店主",Driver:"司机",Waiter:"服务员",Receptionist:"前台",Pharmacist:"药剂师",Doctor:"医生","Passer-by":"路人"};
+let cur,seq=0;
+function stopAll(){seq++;if(cur){cur.pause();cur=null}speechSynthesis.cancel();document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"))}
+function viVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>/hoai ?my|female|woman|linh|an\b/i.test(v.name))||vs[0]||null}
+function speak(t,r=.85,done){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";const vv=viVoice();if(vv)u.voice=vv;u.rate=r;if(done)u.onend=done;speechSynthesis.speak(u)}
+function play(f,t,r=.9,done,keep){if(!keep)stopAll();if(cur){cur.pause()}speechSynthesis.cancel();
+ const a=new Audio(A(f));cur=a;let fb=false;const fall=()=>{if(!fb){fb=true;speak(t,r,done)}};
+ a.onended=()=>{if(!fb&&done)done()};a.onerror=fall;a.play().catch(fall)}
+const norm=s=>String(s).normalize("NFC").toLowerCase().replace(/\s+([?!.,…:;])/g,"$1").replace(/[?!.,…:;"'“”‘’()]/g," ").replace(/\s+/g," ").trim();
+function score(heard,target){const t=norm(target).split(/\s+/).filter(Boolean),h=norm(heard).split(/\s+/);let m=0;for(const w of t)if(h.includes(w))m++;return t.length?Math.round(100*m/t.length):0}
+function mic(target,el,after){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){el.textContent="此浏览器不支持语音识别，请用 Chrome。Speech recognition isn't supported in this browser. Try Chrome.";return}
+ stopAll();const r=new R();r.lang="vi-VN";el.textContent="正在听… Listening...";
+ r.onresult=e=>{const h=e.results[0][0].transcript,s=score(h,target);
+  el.innerHTML=`我听到 I heard: <b lang="vi">${h}</b><br>`+(s>=70?`<span class="ok">很好，大约对了 ${s}%。Nice, that's about ${s}% of it. 🎉</span>`:`<span class="bad">差一点，大约 ${s}%。先听慢速版再试一次。Close, about ${s}%. Try the slow version and go again.</span>`);if(after)after(s)};
+ r.onerror=e=>{el.textContent="麦克风错误 Mic error: "+e.error};r.start()}
+const sayOf=(o)=>o.say||o.jp;
+const sh=(zh,en)=>`<h2 class="sh">${zh}<span class="se">${en}</span></h2>`;
+const shd=(zh,en)=>`<p class="shd">${zh}<br>${E(en)}</p>`;
+// ---------- sections ----------
+function progress(){const done=store("vl-done")||[],pct=Math.round(100*META.lesson/META.total);
+ const label=META.review?`第 ${META.stage} 阶段复习 · 第 ${META.lesson} 课 / 共 ${META.total} 课 <span class="en2">Phase ${META.stage} review · Lesson ${META.lesson} of ${META.total}</span>`:`第 ${META.stage} 阶段 · 第 ${META.lesson} 课 / 共 ${META.total} 课 <span class="en2">Phase ${META.stage} · Lesson ${META.lesson} of ${META.total}</span>`;
+ return `<div class="card"><div class="pips">${[1,2,3,4,5,6].map(i=>`<i class="${i<META.stage?"done":i===META.stage?"on":""}"><span class="pl">阶段 </span>${i}</i>`).join("")}</div>
+ <b>${label}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" id="donec">${doneText(done)}</div></div>`}
+function doneText(d){return `已完成 ${d.length} 课 · ${d.length} lesson${d.length===1?"":"s"} marked complete${d.includes(LESSON)?" · 本课已完成 this one is done ✅":""}`}
+function warm(){if(!WARM.length)return META.review?"":sh("① 热身复习","Warm-up review")+`<div class="card muted">第一课，还没有要复习的内容。从下一课开始，之前的句子会在这里出现。<br>${E("First lesson: nothing to review yet. From the next lesson, earlier phrases come back here.")}</div>`;const rates=store("vl-rate")||{};
+ return sh("① 热身复习","Warm-up review")+shd("看中文，试着用越南语说出来，然后点 <b>显示</b> 核对并听发音。给自己的熟练程度打分。","Read the meaning and try to say it in Vietnamese, then tap Show to check and hear it. Rate how well you knew it.")+`<div class="card">${WARM.map((w,k)=>`<div class="wu" id="wu${k}"><div><div class="q">${w.zh}${E(w.en)}</div><div class="a"><b lang="vi">${w.jp}</b><div class="ro">${w.ro}</div>${w.ex?`<div class="ex" onclick="play('${w.ex[4]||"x"+k}',WARM[${k}].ex[0])"><b lang="vi">${w.ex[0]}</b> 🔊<div class="ro">${w.ex[1]}</div><div class="zh">${w.ex[2]}</div>${E(w.ex[3])}</div>`:""}</div></div>
+ <div><button class="alt sm" onclick="wuShow(${k})">显示 Show</button><span class="rate">${["😊","😐","😕"].map(e=>`<button class="${rates[w.ref||LESSON+":r"+k]===e?"sel":""}" onclick="wuRate(${k},'${e}',this)">${e}</button>`).join("")}</span></div></div>`).join("")}</div>`}
+function wuShow(k){const w=WARM[k];$("wu"+k).classList.add("open");play(w.ref||"r"+k,sayOf(w))}
+function wuRate(k,e,b){const r=store("vl-rate")||{};r[WARM[k].ref||LESSON+":r"+k]=e;store("vl-rate",r);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))}
+function phrases(){if(!P.length)return"";return sh("② 新句子","New phrases")+shd("点一个词听发音。按 ▶ 听整句，🐢 听慢速，再按 🎤 跟着说。","Tap a word to hear it. Press ▶ for the whole phrase, 🐢 for slow, then 🎤 and say it back.")+`<p class="legend">带框的汉字是汉越词的来源，例如 <span class="han">电话</span> = điện thoại。汉字只表示词的书写来源，词义可能和现代汉语不同（如 bác sĩ <span class="han">博士</span> = 医生）。<span>Boxed characters show the Chinese source of Sino-Vietnamese words; the modern Chinese meaning can differ (e.g. bác sĩ = doctor, but 博士 means “PhD” in Mandarin).</span></p>`+P.map((p,i)=>`<div class="card"><div class="jp" lang="vi">${i+1}. ${p.jp}</div><div class="ro">${p.ro}</div><div class="zh">${p.zh}</div>${E(p.en)}
+<div class="parts">${p.parts.map((x,j)=>`<div class="part" onclick="play('p${i}_w${j}',P[${i}].parts[${j}][4]||P[${i}].parts[${j}][0])"><b lang="vi">${x[0]}</b>${x[1]}<span class="pz">${x[2]}${H(x[0],x[3])}</span><small>${x[3]}</small></div>`).join("")}</div>
+<div class="note">${p.noteZh}${p.note?`<span class="ne">${p.note}</span>`:""}</div>
+<button onclick="play('p${i}',sayOf(P[${i}]),.9)">▶ 播放 Play</button><button class="alt" onclick="play('p${i}_slow',sayOf(P[${i}]),.5)">🐢 慢速 Slow</button><button class="alt" onclick="mic(P[${i}].jp,$('r${i}'))">🎤 跟读 Say it back</button>
+<div class="res" id="r${i}"></div></div>`).join("")}
+function grammar(){if(!G)return"";return (META.review?sh("② 发音和语法回顾","Sound &amp; grammar recap"):sh("③ 语法点","Grammar point"))+`<div class="card"><div class="pat">${G.patternZh||G.pattern}${G.patternZh&&G.patternZh!==G.pattern?`<span class="ne">${G.pattern}</span>`:""}</div><div class="gx"><p>${G.explainZh}</p>${G.explain?`<span class="ne">${G.explain}</span>`:""}</div>
+${G.examples.map((x,k)=>`<div class="ex" onclick="play('g${k}',G.examples[${k}][4]||G.examples[${k}][0])"><b lang="vi">${x[0]}</b> 🔊<div class="ro">${x[1]}</div><div class="zh">${x[2]}</div>${E(x[3])}</div>`).join("")}
+${G.mistakeZh?`<div class="mis">⚠️ <b>常见错误：</b>${G.mistakeZh}${G.mistake?`<span class="ne">Common mistake: ${G.mistake}</span>`:""}</div>`:""}</div>`}
+let youMode=false;
+function dialogue(){if(!D.length)return"";return sh("④ 小对话","Mini dialogue")+`<p class="shd">${DTITLE_ZH||""}<br>${E(DTITLE)}</p><div class="card">
+<button onclick="playAll()">▶ 全部播放 Play all</button><button class="alt" onclick="stopAll()">■ 停止 Stop</button><button class="alt" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'显示发音 Show guide':'隐藏发音 Hide guide'">隐藏发音 Hide guide</button><button class="alt" id="ben" onclick="document.body.classList.toggle('noen');this.textContent=document.body.classList.contains('noen')?'显示翻译 Show translation':'隐藏翻译 Hide translation'">隐藏翻译 Hide translation</button><button class="alt" id="bym" onclick="toggleYou()">🎤 你来说 You speak mode</button>
+<div style="margin-top:10px">${D.map((d,k)=>`<div class="dl ${d[0]==="you"?"you":""}" id="dl${k}"><div class="who">${WHO[d[0]]||d[0]}</div><div class="tx">
+<div class="show"><b lang="vi">${d[1]}</b><div class="ro">${d[2]}</div></div>${d[0]==="you"?`<div class="yp hid">轮到你：用 🎤 说出来 <button class="alt sm" onclick="mic(D[${k}][1],$('dr${k}'))">🎤</button> <button class="alt sm" onclick="revealLine(${k})">显示 Show</button></div>`:""}
+<div class="dzh">${d[3]}</div><div class="den">${d[4]}</div><div class="res" id="dr${k}"></div></div><button class="alt sm" onclick="playLine(${k})">▶</button></div>`).join("")}</div></div>`}
+function playLine(k,done,keep){const d=D[k];$("dl"+k).classList.add("playing");play("d"+k,d[5]||d[1],.9,()=>{$("dl"+k).classList.remove("playing");done&&done()},keep)}
+function playAll(){stopAll();const my=seq;const step=k=>{if(k>=D.length||my!==seq)return;
+ if(youMode&&D[k][0]==="you"){$("dl"+k).classList.add("playing");setTimeout(()=>{if(my===seq){$("dl"+k).classList.remove("playing");step(k+1)}},3500);return}
+ playLine(k,()=>setTimeout(()=>{if(my===seq)step(k+1)},400),true)};step(0)}
+function toggleYou(){youMode=!youMode;$("bym").textContent=youMode?"显示全部 Show all lines":"🎤 你来说 You speak mode";
+ D.forEach((d,k)=>{if(d[0]!=="you")return;const l=$("dl"+k);l.querySelector(".show").classList.toggle("hid",youMode);l.querySelector(".yp").classList.toggle("hid",!youMode)})}
+function revealLine(k){$("dl"+k).querySelector(".show").classList.remove("hid")}
+let qDone={},qRight=0;const shuffled={};
+const chText=(q,j)=>q.choices[j]+(q.choicesEn?` (${q.choicesEn[j]})`:"");
+function quiz(){if(!Q.length)return"";return sh(`${META.review?(G?"③":"②"):"⑤"} 小测验`,"Quick quiz")+shd("即时反馈。最佳成绩会保存在这台设备上。","Instant feedback. Your best score is saved on this device.")+`<div class="card">${Q.map((q,k)=>{
+ let body="";if(q.type==="order"){shuffled[k]=[...q.tiles].sort(()=>Math.random()-.5);
+  body=`<div class="ans" id="qa${k}" lang="vi"></div><div class="tiles" id="qt${k}">${shuffled[k].map((t,j)=>`<button lang="vi" onclick="tile(${k},${j},this)">${t}</button>`).join("")}</div><button class="sm" onclick="checkOrder(${k})">检查 Check</button><button class="alt sm" onclick="resetOrder(${k})">重来 Reset</button>`}
+ else body=(q.type==="listen"?`<button class="sm" onclick="play('q${k}',Q[${k}].say)">▶ 听 Listen</button><br>`:"")+`<div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}${q.choicesEn?`<small>${q.choicesEn[j]}</small>`:""}</button>`).join("")}</div>`;
+ return `<div class="qq"><div class="qp">${k+1}. ${q.promptZh}${E(q.prompt)}</div>${body}<div class="res" id="qr${k}"></div></div>`}).join("")}
+ <div class="score" id="qscore">得分 Score: 0 / ${Q.length}</div><div class="muted" id="qbest"></div></div>`}
+function qMark(k,ok){if(qDone[k])return;qDone[k]=1;if(ok)qRight++;$("qr"+k).innerHTML=ok?'<span class="ok">正确！Correct! ✓</span>':`<span class="bad">不太对。Not quite. 答案 Answer: <b>${Q[k].type==="order"?Q[k].answer:chText(Q[k],Q[k].answer)}</b></span>`+(Q[k].explainZh||Q[k].explain?` · ${Q[k].explainZh||""}${E(Q[k].explain)}`:"");
+ const n=Object.keys(qDone).length;$("qscore").textContent=`得分 Score: ${qRight} / ${Q.length}`+(n===Q.length?(qRight===Q.length?" 🎉 满分！Perfect!":" · 完成 finished"):"");
+ if(n===Q.length){const b=store("vl-quiz")||{};b[LESSON]=Math.max(b[LESSON]||0,qRight);store("vl-quiz",b);showBest()}}
+function showBest(){const b=(store("vl-quiz")||{})[LESSON];if(b!=null&&$("qbest"))$("qbest").textContent=`最佳成绩 Best saved score: ${b} / ${Q.length}`}
+function answer(k,j,b){if(qDone[k])return;const ok=j===Q[k].answer;b.classList.add(ok?"right":"wrong");if(!ok)b.parentNode.children[Q[k].answer].classList.add("right");if(Q[k].say&&Q[k].type!=="listen")play("q"+k,Q[k].say);qMark(k,ok)}
+function tile(k,j,b){if(qDone[k])return;b.disabled=true;const a=$("qa"+k);a.textContent=(a.textContent?a.textContent+" ":"")+shuffled[k][j]}
+function resetOrder(k){if(qDone[k])return;$("qa"+k).textContent="";$("qt"+k).querySelectorAll("button").forEach(b=>b.disabled=false)}
+function checkOrder(k){if(qDone[k])return;const ok=norm($("qa"+k).textContent)===norm(Q[k].answer);qMark(k,ok);if(Q[k].say)play("q"+k,Q[k].say)}
+function speakback(){if(!S.length)return"";return sh(`${META.review?(G?"④":"③"):"⑥"} 开口练习`,"Speak-back practice")+shd("看提示，用 🎤 大声用越南语回答，然后显示参考答案。","Read the prompt, answer out loud with 🎤, then reveal the target answer.")+`<div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.promptZh}${E(s.prompt)}</div>
+<button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 回答 Answer</button><button class="alt sm" onclick="sbShow(${k})">显示答案 Show answer</button>
+<div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px" lang="vi">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
+function sbShow(k){$("sa"+k).classList.remove("hid")}
+function finish(){const done=(store("vl-done")||[]).includes(LESSON);return `<div class="card fin"><button id="bdone" onclick="markDone()">${done?"✅ 已完成 Lesson complete":"标记为已完成 Mark lesson complete"}</button>
+<p>${META.prev?`<a href="${META.prev}">← ${META.prevTitleZh||META.prevTitle||"上一课 Previous lesson"}</a>`:""}${META.prev&&META.next?" &nbsp;·&nbsp; ":""}${META.next?`<a href="${META.next}">下一课 Next: ${META.nextTitleZh||META.nextTitle||"明天的课 tomorrow's lesson"} →</a>`:"<span class='muted'>下一课即将推出。The next lesson is coming soon.</span>"}</p></div>`}
+function markDone(){const d=store("vl-done")||[];if(!d.includes(LESSON))d.push(LESSON);store("vl-done",d);$("bdone").textContent="✅ 已完成 Lesson complete";$("donec").textContent=doneText(d)}
+function vocab(){if(!V.length){$("vocab").remove();return}
+ $("vocab").innerHTML='<h2>补充词汇 <span class="se" style="font-weight:400;color:#888;font-size:13px">Extra vocabulary</span></h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][4]||V[${k}][0])"><b lang="vi">${v[0]}</b> <span class="r">${v[1]}</span><span class="pz">${v[2]}${H(v[0],v[3])}</span><small>${v[3]}</small></div>`).join("")}
+document.title=TITLE_ZH+" · "+TITLE;
+$("page").innerHTML=`<h1>${TITLE_ZH}<span class="h1e">${TITLE}</span></h1><p class="sub">${SUB_ZH}${E(SUB)}</p>`+progress()+warm()+(META.review?grammar()+quiz()+speakback():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
+vocab();showBest();
+</script>
+<script src="../nav.js"></script>
+</body></html>

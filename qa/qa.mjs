@@ -247,7 +247,6 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
       // quiz pass 1: all correct
       for (const [k, q] of D.Q.entries()) {
         if (q.type === "order") {
-          await page.click(`#qt${k} >> text=Reset`).catch(() => {});
           await page.locator(`#qt${k} button`).first().click(); await page.locator(`.qq:has(#qt${k}) button:has-text("Reset")`).click();
           check((await page.textContent(`#qa${k}`)) === "" && (await page.locator(`#qt${k} button:disabled`).count()) === 0, `${tag}: Q${k + 1} reset does not clear`);
           const shown = await page.$$eval(`#qt${k} button`, b => b.map(x => x.textContent)); const used = new Set();

@@ -41,6 +41,7 @@ const NAV = [
   { zh: "第 31 课：你的工作", title: "Lesson 31: Your job", href: "lessons/lesson-31.html" },
   { zh: "第 32 课：你的服务", title: "Lesson 32: Your services", href: "lessons/lesson-32.html" },
   { zh: "第 33 课：启动项目", title: "Lesson 33: Starting a project", href: "lessons/lesson-33.html" },
+  { zh: "周五复习：工作、服务和启动项目（第 31–33 课）", title: "Friday review: jobs, services & starting a project (lessons 31–33)", href: "lessons/review-week-10.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
